@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Fabriku Member — Akses Eksklusif Pelanggan Setia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════ RESET & BASE ═══════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal-900: #0c4a4a;
+  --teal-800: #0f5e5e;
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-400: #2dd4bf;
+  --teal-300: #5eead4;
+  --teal-200: #99f6e4;
+  --teal-100: #ccfbf1;
+  --teal-50:  #f0fdfa;
+  --gold: #c8a96e;
+  --gold-light: rgba(200,169,110,0.15);
+  --dark: #111827;
+  --gray-900: #1f2937;
+  --gray-700: #374151;
+  --gray-600: #4b5563;
+  --gray-500: #6b7280;
+  --gray-400: #9ca3af;
+  --gray-300: #d1d5db;
+  --gray-200: #e5e7eb;
+  --gray-100: #f3f4f6;
+  --gray-50:  #f9fafb;
+  --white: #ffffff;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow-hover: 0 8px 30px rgba(13,148,136,0.12);
+}
+::selection { background: var(--teal-600); color: var(--white); }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  background: var(--gray-50);
+  color: var(--dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 0;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+
+/* ═══════════════════ NAVBAR ═══════════════════ */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--gray-200);
+  padding: 0 clamp(1rem, 4vw, 2rem);
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { display: flex; align-items: center; gap: 8px; }
+.nav-logo {
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  background: var(--teal-700);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); font-weight: 800; font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  flex-shrink: 0;
+}
+.nav-title { font-weight: 700; font-size: 17px; color: var(--teal-900); letter-spacing: -0.02em; }
+.nav-badge {
+  background: linear-gradient(135deg, var(--gold), #b8944e);
+  color: var(--white); font-size: 9px; font-weight: 700;
+  padding: 3px 8px; border-radius: 4px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  flex-shrink: 0;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-link {
+  padding: 7px 14px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 500; border: none;
+  background: transparent; color: var(--gray-500);
+  transition: all 0.2s; white-space: nowrap;
+}
+.nav-link:hover { background: var(--teal-50); color: var(--teal-700); }
+.nav-link.active { background: var(--teal-700); color: var(--white); }
+
+/* Mobile hamburger */
+.nav-hamburger {
+  display: none; width: 36px; height: 36px; border: none;
+  background: transparent; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px;
+  cursor: pointer;
+}
+.nav-hamburger span {
+  display: block; width: 20px; height: 2px;
+  background: var(--teal-900); border-radius: 2px;
+  transition: all 0.3s;
+}
+.mobile-menu {
+  display: none; position: fixed; top: 60px; left: 0; right: 0;
+  background: var(--white); border-bottom: 1px solid var(--gray-200);
+  padding: 12px 1rem; z-index: 99;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
+.mobile-menu .nav-link { padding: 12px 16px; border-radius: 10px; font-size: 15px; }
+
+/* Mobile bottom nav */
+.bottom-nav {
+  display: none; position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--white); border-top: 1px solid var(--gray-200);
+  z-index: 100; padding: 6px 0 env(safe-area-inset-bottom, 6px);
+}
+.bottom-nav-inner {
+  display: flex; justify-content: space-around; align-items: center;
+}
+.bottom-nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 12px; border: none; background: none;
+  font-size: 10px; font-weight: 600; color: var(--gray-400);
+  transition: color 0.2s;
+}
+.bottom-nav-item.active { color: var(--teal-700); }
+.bottom-nav-item svg { width: 22px; height: 22px; }
+
+/* ═══════════════════ HERO ═══════════════════ */
+.hero {
+  padding: clamp(40px, 8vw, 72px) clamp(1rem, 4vw, 2rem) clamp(32px, 6vw, 56px);
+  max-width: 1120px; margin: 0 auto;
+  text-align: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-light);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 99px; padding: 7px 18px; margin-bottom: 20px;
+  font-size: 12px; font-weight: 600; color: #8a6d1b;
+  letter-spacing: 0.04em;
+}
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(28px, 7vw, 54px);
+  font-weight: 800; color: var(--teal-900);
+  line-height: 1.12; margin-bottom: 16px;
+  letter-spacing: -0.02em;
+}
+.hero h1 span { color: var(--teal-600); }
+.hero p {
+  font-size: clamp(14px, 2.5vw, 17px);
+  color: var(--gray-500); max-width: 560px;
+  margin: 0 auto 28px; line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ═══════════════════ BUTTONS ═══════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 13px 24px; border-radius: 10px;
+  font-weight: 600; font-size: 14px;
+  border: none; transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.btn-primary { background: var(--teal-700); color: var(--white); }
+.btn-primary:hover { background: var(--teal-600); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(13,148,136,0.3); }
+.btn-outline { background: transparent; color: var(--teal-700); border: 2px solid var(--teal-700); }
+.btn-outline:hover { background: var(--teal-700); color: var(--white); }
+.btn-gold { background: var(--gold); color: var(--dark); font-weight: 700; }
+.btn-gold:hover { background: #b8944e; transform: translateY(-1px); }
+.btn-ghost { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.2); }
+.btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+/* ═══════════════════ SECTION HEADERS ═══════════════════ */
+.section-eyebrow {
+  font-size: 11px; font-weight: 700; color: var(--teal-500);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 6px; display: block;
+}
+.section-eyebrow.gold { color: var(--gold); }
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(22px, 4vw, 36px);
+  font-weight: 700; color: var(--teal-900);
+  letter-spacing: -0.01em;
+}
+.section-desc { color: var(--gray-500); font-size: clamp(13px, 2vw, 14px); margin-top: 6px; }
+
+/* ═══════════════════ CAROUSEL ═══════════════════ */
+.section-new {
+  padding: clamp(32px, 5vw, 48px) clamp(1rem, 4vw, 2rem) clamp(40px, 6vw, 64px);
+  max-width: 1120px; margin: 0 auto;
+}
+.section-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.carousel-controls { display: flex; gap: 6px; }
+.carousel-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  border: 2px solid var(--teal-700);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.carousel-btn.active { background: var(--teal-700); color: var(--white); }
+.carousel-btn.inactive { background: var(--gray-200); color: var(--gray-400); border-color: var(--gray-300); cursor: default; }
+.carousel-viewport { overflow: hidden; border-radius: 14px; }
+.carousel-track {
+  display: flex;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.carousel-slide { min-width: 33.333%; padding: 0 6px; }
+.carousel-dots { display: flex; justify-content: center; gap: 6px; margin-top: 18px; }
+.carousel-dot {
+  height: 8px; border-radius: 4px; border: none; cursor: pointer; transition: all 0.3s;
+}
+.carousel-dot.active { width: 24px; background: var(--teal-700); }
+.carousel-dot.inactive { width: 8px; background: var(--gray-300); }
+
+/* ═══════════════════ PRODUCT CARD ═══════════════════ */
+.product-card {
+  background: var(--white);
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+  height: 100%;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.product-card-img {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--teal-900);
+}
+.product-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-badge-new {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--teal-500); color: var(--white);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 5px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.product-price-tag {
+  position: absolute; bottom: 12px; left: 12px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 8px; padding: 6px 12px;
+  color: var(--white);
+}
+.product-price-label { font-size: 9px; font-weight: 500; opacity: 0.7; text-transform: uppercase; letter-spacing: 0.05em; }
+.product-price-value { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.product-card-body { padding: 12px 14px 14px; }
+.product-card-body h3 { font-size: 15px; font-weight: 700; color: var(--teal-900); margin-bottom: 8px; line-height: 1.3; }
+.product-card-meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.product-jenis {
+  background: var(--teal-50); color: var(--teal-700);
+  font-size: 11px; font-weight: 600;
+  padding: 3px 8px; border-radius: 5px;
+}
+.product-warna {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; color: var(--teal-700);
+  background: var(--teal-100);
+  border: 1px solid var(--teal-200);
+  padding: 3px 10px; border-radius: 99px;
+  letter-spacing: 0.01em;
+}
+
+/* ═══════════════════ STOCK SECTION ═══════════════════ */
+.section-stock {
+  background: var(--teal-900); padding: clamp(40px, 7vw, 72px) clamp(1rem, 4vw, 2rem);
+  color: var(--white);
+}
+.section-stock .section-title { color: var(--white); }
+.section-stock .section-desc { color: rgba(255,255,255,0.5); }
+.stock-inner { max-width: 1120px; margin: 0 auto; }
+.stock-sync-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 10px; padding: 8px 14px;
+  font-size: 11px; color: rgba(255,255,255,0.65);
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e; display: inline-block;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* stock summary */
+.stock-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px; margin-bottom: 28px;
+}
+.stock-stat-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius); padding: clamp(14px, 3vw, 22px) clamp(14px, 3vw, 24px);
+}
+.stock-stat-label { font-size: clamp(10px, 1.5vw, 12px); color: rgba(255,255,255,0.45); font-weight: 500; margin-bottom: 4px; }
+.stock-stat-value { font-size: clamp(22px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
+.stock-stat-unit { font-size: clamp(11px, 1.5vw, 14px); font-weight: 400; color: rgba(255,255,255,0.45); }
+
+/* stock cards with image */
+.stock-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.stock-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius); overflow: hidden;
+  transition: all 0.25s ease;
+  display: flex; flex-direction: column;
+}
+.stock-card:hover {
+  background: rgba(255,255,255,0.1);
+  transform: translateY(-2px);
+}
+.stock-card-image {
+  width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
+  position: relative;
+}
+.stock-card-image img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.8;
+}
+.stock-card-image .stock-status {
+  position: absolute; top: 10px; right: 10px;
+}
+.stock-card-content {
+  padding: 16px 18px 18px;
+  display: flex; flex-direction: column; gap: 12px;
+  flex: 1;
+}
+.stock-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.stock-card-name { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.stock-status {
+  padding: 4px 10px; border-radius: 6px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.stock-status.high { background: #065f46; color: #6ee7b7; }
+.stock-status.medium { background: #78350f; color: #fde68a; }
+.stock-status.low { background: #7f1d1d; color: #fca5a5; }
+.stock-card-amount { display: flex; align-items: baseline; gap: 6px; }
+.stock-card-number { font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+.stock-card-unit { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
+.stock-card-bar {
+  height: 4px; border-radius: 2px;
+  background: rgba(255,255,255,0.1); overflow: hidden;
+}
+.stock-card-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s ease; }
+.stock-card-bar-fill.high { background: var(--teal-400); }
+.stock-card-bar-fill.medium { background: #fbbf24; }
+.stock-card-bar-fill.low { background: #f87171; }
+.stock-card-variants { display: flex; flex-wrap: wrap; gap: 5px; }
+.stock-variant-tag {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 5px; padding: 3px 8px;
+  font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.7);
+}
+.stock-footnote {
+  font-size: 11px; color: rgba(255,255,255,0.3);
+  margin-top: 20px; text-align: center;
+}
+
+/* ═══════════════════ BEST SELLERS ═══════════════════ */
+.section-best {
+  padding: clamp(40px, 7vw, 72px) clamp(1rem, 4vw, 2rem);
+  max-width: 1120px; margin: 0 auto;
+}
+.best-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.best-card {
+  background: var(--white);
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+}
+.best-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.best-card-img {
+  position: relative; aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--teal-900);
+}
+.best-card-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+.best-rank {
+  position: absolute; top: 12px; left: 12px;
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 13px; color: var(--white);
+}
+.best-rank.r1 { background: var(--gold); }
+.best-rank.r2 { background: #a8a8a8; }
+.best-rank.r3 { background: #b87333; }
+.best-rank.r4 { background: var(--teal-700); }
+.best-card-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 36px 16px 14px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+}
+.best-card-overlay h3 { font-size: clamp(14px, 2vw, 17px); font-weight: 700; color: var(--white); line-height: 1.3; }
+.best-card-body { padding: 14px 16px 16px; }
+.best-card-stats { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.best-sold-label { font-size: 10px; color: var(--gray-400); font-weight: 500; margin-bottom: 2px; }
+.best-sold-value { font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; color: var(--teal-900); letter-spacing: -0.02em; }
+.best-sold-unit { font-size: 11px; font-weight: 500; color: var(--gray-400); }
+.best-trend {
+  background: var(--teal-50); color: var(--teal-700);
+  font-size: 12px; font-weight: 700;
+  padding: 4px 8px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; gap: 3px;
+}
+.best-jenis-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.best-jenis-label { font-size: 11px; color: var(--gray-400); }
+.best-jenis-tag {
+  background: var(--teal-700); color: var(--white);
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 5px;
+}
+
+/* ═══════════════════ CTA ═══════════════════ */
+.section-cta {
+  padding: clamp(40px, 6vw, 64px) clamp(1rem, 4vw, 2rem);
+  max-width: 800px; margin: 0 auto;
+}
+.cta-box {
+  background: linear-gradient(135deg, var(--teal-900) 0%, var(--teal-700) 50%, var(--teal-900) 100%);
+  border-radius: clamp(16px, 3vw, 24px); padding: clamp(36px, 6vw, 60px) clamp(20px, 4vw, 40px);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-circle { position: absolute; border-radius: 50%; background: rgba(20,184,166,0.08); }
+.cta-circle.c1 { top: -40px; right: -40px; width: 180px; height: 180px; }
+.cta-circle.c2 { bottom: -60px; left: -60px; width: 220px; height: 220px; }
+.cta-content { position: relative; }
+.cta-content h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 700; color: var(--white);
+  margin-bottom: 12px;
+}
+.cta-content p {
+  color: rgba(255,255,255,0.6); font-size: clamp(13px, 2vw, 15px);
+  line-height: 1.65; max-width: 480px; margin: 0 auto 24px;
+}
+.cta-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ═══════════════════ FOOTER ═══════════════════ */
+.footer {
+  border-top: 1px solid var(--gray-200);
+  padding: 24px clamp(1rem, 4vw, 2rem); text-align: center;
+}
+.footer p { font-size: 12px; color: var(--gray-400); }
+
+/* ═══════════════════ ANIMATIONS ═══════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+
+/* ═══════════════════ SCROLL REVEAL ═══════════════════ */
+.reveal { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════════ RESPONSIVE — TABLET ═══════════════════ */
+@media (max-width: 1024px) {
+  .best-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .stock-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ═══════════════════ RESPONSIVE — MOBILE ═══════════════════ */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+  .bottom-nav { display: block; }
+  body { padding-bottom: 64px; }
+
+  .carousel-slide { min-width: 50%; }
+
+  .stock-summary { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stock-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stock-card-image { aspect-ratio: 1 / 1; }
+  .stock-card-content { padding: 12px 14px 14px; gap: 10px; }
+  .stock-card-name { font-size: 14px; }
+  .stock-card-number { font-size: 20px; }
+
+  .best-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .best-card-img { aspect-ratio: 1 / 1; }
+  .best-card-body { padding: 12px 12px 14px; }
+  .best-sold-value { font-size: 17px; }
+
+  .section-header { flex-direction: column; align-items: flex-start; }
+  .carousel-controls { align-self: flex-end; margin-top: -40px; }
+}
+
+@media (max-width: 480px) {
+  .carousel-slide { min-width: 50%; padding: 0 4px; }
+
+  .stock-summary { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .stock-stat-card { padding: 10px 12px; }
+  .stock-stat-value { font-size: 20px; }
+  .stock-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stock-card-image { aspect-ratio: 1 / 1; }
+  .stock-card-content { padding: 10px 12px 12px; gap: 8px; }
+  .stock-card-name { font-size: 13px; }
+  .stock-card-number { font-size: 18px; }
+  .stock-variant-tag { font-size: 9px; padding: 2px 6px; }
+
+  /* Product card (new products carousel) mobile adjustments */
+  .product-card-img { aspect-ratio: 4 / 3; }
+  .product-card-body { padding: 8px 10px 10px; }
+  .product-card-body h3 { font-size: 12px; margin-bottom: 5px; }
+  .product-jenis { font-size: 9px; padding: 2px 6px; }
+  .product-warna { font-size: 9px; padding: 2px 7px; gap: 3px; }
+  .product-warna svg { width: 11px; height: 11px; }
+  .product-card-img .product-badge-new { font-size: 8px; padding: 3px 7px; top: 8px; left: 8px; }
+  .product-price-tag { padding: 4px 8px; border-radius: 6px; bottom: 8px; left: 8px; }
+  .product-price-label { font-size: 7px; }
+  .product-price-value { font-size: 11px; }
+
+  .best-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .best-card-img { aspect-ratio: 1 / 1; }
+  .best-card-overlay { padding: 28px 10px 10px; }
+  .best-card-overlay h3 { font-size: 13px; }
+  .best-card-body { padding: 10px 10px 12px; }
+  .best-sold-value { font-size: 16px; }
+  .best-trend { font-size: 11px; padding: 3px 6px; }
+
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn { width: 100%; justify-content: center; }
+
+  .cta-actions { flex-direction: column; align-items: center; }
+  .cta-actions .btn { width: 100%; justify-content: center; }
+
+  .footer { padding-bottom: 80px; }
+}
+
+@media (max-width: 360px) {
+  .stock-grid { grid-template-columns: 1fr; }
+  .best-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">F</div>
+    <span class="nav-title">fabriku</span>
+    <span class="nav-badge">Member</span>
+  </div>
+  <div class="nav-links">
+    <a href="#new" class="nav-link">Produk Baru</a>
+    <a href="#stock" class="nav-link">Cek Stok</a>
+    <a href="#best" class="nav-link active">Terlaris</a>
+    <a href="https://fabriku.com/catalog" class="nav-link" target="_blank">Katalog</a>
+  </div>
+  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#new" class="nav-link" onclick="closeMobileMenu()">Produk Baru</a>
+  <a href="#stock" class="nav-link" onclick="closeMobileMenu()">Cek Stok</a>
+  <a href="#best" class="nav-link" onclick="closeMobileMenu()">Terlaris</a>
+  <a href="https://fabriku.com/catalog" class="nav-link" target="_blank">Katalog Lengkap</a>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero fade-up">
+  <div class="hero-badge">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Akses Eksklusif Member
+  </div>
+  <h1>Duluan Tahu,<br><span>Duluan Dapat.</span></h1>
+  <p>Halaman khusus pelanggan setia Fabriku. Cek produk terbaru, pantau stok langsung, dan lihat kain paling laris pilihan pelanggan konveksi seluruh Indonesia.</p>
+  <div class="hero-actions">
+    <a href="#new" class="btn btn-primary">
+      Lihat Produk Baru
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#stock" class="btn btn-outline">Cek Stok Sekarang</a>
+  </div>
+</section>
+
+<!-- ═══════════════════ NEW PRODUCTS ═══════════════════ -->
+<section class="section-new reveal" id="new">
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow gold">Baru Hadir</span>
+      <h2 class="section-title">Produk Terbaru</h2>
+      <p class="section-desc">Pesan duluan sebelum kehabisan.</p>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn inactive" id="prevBtn" onclick="carouselPrev()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="carousel-btn active" id="nextBtn" onclick="carouselNext()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="carousel-viewport" id="carouselViewport">
+    <div class="carousel-track" id="carouselTrack">
+      <div class="carousel-slide"><div class="product-card">
+        <div class="product-card-img">
+          <img src="Image/cover homepage utama-01.png" alt="CVC">
+          <span class="product-badge-new">Baru</span>
+          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 96.000</div></div>
+        </div>
+        <div class="product-card-body"><h3>CVC Premium</h3><div class="product-card-meta"><span class="product-jenis">CVC</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>42 warna</span></div></div>
+      </div></div>
+      <div class="carousel-slide"><div class="product-card">
+        <div class="product-card-img">
+          <img src="Image/cover homepage utama-03.png" alt="Cotton">
+          <span class="product-badge-new">Baru</span>
+          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 108.000</div></div>
+        </div>
+        <div class="product-card-body"><h3>Cotton Combed</h3><div class="product-card-meta"><span class="product-jenis">Cotton</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>77 warna</span></div></div>
+      </div></div>
+      <div class="carousel-slide"><div class="product-card">
+        <div class="product-card-img">
+          <img src="Image/cover homepage utama-04.png" alt="Cotton Special">
+          <span class="product-badge-new">Baru</span>
+          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 103.000</div></div>
+        </div>
+        <div class="product-card-body"><h3>Cotton Special</h3><div class="product-card-meta"><span class="product-jenis">Cotton Special</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>36 warna</span></div></div>
+      </div></div>
+      <div class="carousel-slide"><div class="product-card">
+        <div class="product-card-img">
+          <img src="Image/cover homepage utama-06.png" alt="Cotton Fleece">
+          <span class="product-badge-new">Baru</span>
+          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 112.000</div></div>
+        </div>
+        <div class="product-card-body"><h3>Cotton Fleece</h3><div class="product-card-meta"><span class="product-jenis">Fleece</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>28 warna</span></div></div>
+      </div></div>
+      <div class="carousel-slide"><div class="product-card">
+        <div class="product-card-img">
+          <img src="Image/cover homepage utama-02.png" alt="Knitease Danball">
+          <span class="product-badge-new">Baru</span>
+          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 98.000</div></div>
+        </div>
+        <div class="product-card-body"><h3>Knitease Danball</h3><div class="product-card-meta"><span class="product-jenis">M-TIIS Flexxair</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>18 warna</span></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</section>
+
+<!-- ═══════════════════ STOCK INFORMATION ═══════════════════ -->
+<section class="section-stock reveal" id="stock">
+  <div class="stock-inner">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow" style="color:var(--teal-300);">Update Langsung</span>
+        <h2 class="section-title" style="color:var(--white);">Stok Kain Saat Ini</h2>
+        <p class="section-desc" style="color:rgba(255,255,255,0.5);">Lihat stok kain yang tersedia langsung dari gudang kami.</p>
+      </div>
+      <div class="stock-sync-badge">
+        <span class="live-dot"></span>
+        <span id="syncTime">Sync terakhir: memuat...</span>
+      </div>
+    </div>
+    <div class="stock-summary">
+      <div class="stock-stat-card">
+        <div class="stock-stat-label">Stok Tersedia</div>
+        <div class="stock-stat-value"><span id="totalStockNum">0</span> <span class="stock-stat-unit">Kg</span></div>
+      </div>
+      <div class="stock-stat-card">
+        <div class="stock-stat-label">Kategori Produk</div>
+        <div class="stock-stat-value" id="totalKategori">0</div>
+      </div>
+      <div class="stock-stat-card">
+        <div class="stock-stat-label">Varian Tersedia</div>
+        <div class="stock-stat-value" id="totalVarian">0</div>
+      </div>
+    </div>
+    <div class="stock-grid" id="stockGrid"></div>
+    <p class="stock-footnote">* Stok diupdate otomatis dari gudang Fabriku. Untuk order besar, langsung hubungi kami.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════ BEST SELLERS ═══════════════════ -->
+<section class="section-best reveal" id="best">
+  <div style="margin-bottom:28px;">
+    <span class="section-eyebrow gold">Best Seller</span>
+    <h2 class="section-title">Paling Laris Bulan Ini</h2>
+    <p class="section-desc">Kain favorit yang paling sering dipesan ulang oleh pelanggan.</p>
+  </div>
+  <div class="best-grid">
+    <div class="best-card"><div class="best-card-img"><img src="image/cover homepage utama-03.png" alt="Cotton Combed 24s"><div class="best-rank r1">#1</div><div class="best-card-overlay"><h3>Cotton Combed 24s</h3></div></div><div class="best-card-body"><div class="best-card-stats"><div><div class="best-sold-label">Terjual</div><div class="best-sold-value">28.450 <span class="best-sold-unit">Kg</span></div></div><div class="best-trend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>+12%</div></div><div class="best-jenis-row"><span class="best-jenis-label">Tipe Favorit:</span><span class="best-jenis-tag">Enzywash</span></div></div></div>
+    <div class="best-card"><div class="best-card-img"><img src="Image/cover homepage utama-01.png" alt="CVC 24s Lacoste"><div class="best-rank r2">#2</div><div class="best-card-overlay"><h3>CVC 24s Lacoste</h3></div></div><div class="best-card-body"><div class="best-card-stats"><div><div class="best-sold-label">Terjual</div><div class="best-sold-value">19.963 <span class="best-sold-unit">Kg</span></div></div><div class="best-trend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>+8%</div></div><div class="best-jenis-row"><span class="best-jenis-label">Tipe Favorit:</span><span class="best-jenis-tag">Lacoste 36"</span></div></div></div>
+    <div class="best-card"><div class="best-card-img"><img src="Image/cover homepage utama-04.png" alt="Cotton Special Versa Heavy"><div class="best-rank r3">#3</div><div class="best-card-overlay"><h3>Cotton Special Versa Heavy</h3></div></div><div class="best-card-body"><div class="best-card-stats"><div><div class="best-sold-label">Terjual</div><div class="best-sold-value">15.193 <span class="best-sold-unit">Kg</span></div></div><div class="best-trend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>+15%</div></div><div class="best-jenis-row"><span class="best-jenis-label">Tipe Favorit:</span><span class="best-jenis-tag">Versa Heavy</span></div></div></div>
+    <div class="best-card"><div class="best-card-img"><img src="Image/cover homepage utama-02.png" alt="Knitease Danball"><div class="best-rank r4">#4</div><div class="best-card-overlay"><h3>Knitease Danball</h3></div></div><div class="best-card-body"><div class="best-card-stats"><div><div class="best-sold-label">Terjual</div><div class="best-sold-value">11.242 <span class="best-sold-unit">Kg</span></div></div><div class="best-trend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M18 15l-6-6-6 6"/></svg>+22%</div></div><div class="best-jenis-row"><span class="best-jenis-label">Tipe Favorit:</span><span class="best-jenis-tag">M-TIIS Flexxair</span></div></div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CTA ═══════════════════ -->
+<section class="section-cta reveal">
+  <div class="cta-box">
+    <div class="cta-circle c1"></div><div class="cta-circle c2"></div>
+    <div class="cta-content">
+      <h2>Mau Langsung Pesan?</h2>
+      <p>Sebagai member, kamu bisa order lebih dulu dan dapat harga spesial. Langsung chat tim kami untuk pesan kain.</p>
+      <div class="cta-actions">
+        <a href="https://api.whatsapp.com/send/?phone=6281111116110" target="_blank" class="btn btn-gold">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          Hubungi via WhatsApp
+        </a>
+        <a href="https://fabriku.com/catalog" target="_blank" class="btn btn-ghost">Lihat Katalog Lengkap</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <p>&copy; 2026 Fabriku — Khusus pelanggan member. Harga &amp; stok bisa berubah kapan saja.</p>
+</footer>
+
+<!-- ═══════════════════ MOBILE BOTTOM NAV ═══════════════════ -->
+<div class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner">
+    <a href="#new" class="bottom-nav-item" onclick="scrollToSection(event,'new')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>Baru</span>
+    </a>
+    <a href="#stock" class="bottom-nav-item active" onclick="scrollToSection(event,'stock')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+      <span>Stok</span>
+    </a>
+    <a href="#best" class="bottom-nav-item" onclick="scrollToSection(event,'best')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <span>Terlaris</span>
+    </a>
+    <a href="https://api.whatsapp.com/send/?phone=6281111116110" class="bottom-nav-item" target="_blank">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Chat</span>
+    </a>
+  </div>
+</div>
+
+<script>
+// ═══════════════════ MOBILE MENU ═══════════════════
+function toggleMobileMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+function scrollToSection(e, id) {
+  e.preventDefault();
+  closeMobileMenu();
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+}
+
+// Active section detection for bottom nav
+const sections = ['new', 'stock', 'best'];
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 200;
+  let current = '';
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetTop <= scrollY) current = id;
+  });
+  document.querySelectorAll('.bottom-nav-item').forEach(b => {
+    const href = b.getAttribute('href');
+    b.classList.toggle('active', href === '#' + current);
+  });
+});
+
+// ═══════════════════ SCROLL REVEAL ═══════════════════
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ═══════════════════ CAROUSEL ═══════════════════
+let carouselIndex = 0;
+let visibleCards = 3;
+
+function getVisibleCards() {
+  const w = window.innerWidth;
+  if (w <= 480) return 2;
+  if (w <= 768) return 2;
+  return 3;
+}
+function getMaxIndex() { return 5 - visibleCards; }
+
+function updateCarousel() {
+  const track = document.getElementById('carouselTrack');
+  track.style.transform = 'translateX(-' + (carouselIndex * (100 / visibleCards)) + '%)';
+  document.getElementById('prevBtn').className = 'carousel-btn ' + (carouselIndex <= 0 ? 'inactive' : 'active');
+  document.getElementById('nextBtn').className = 'carousel-btn ' + (carouselIndex >= getMaxIndex() ? 'inactive' : 'active');
+  renderDots();
+}
+function carouselPrev() { if (carouselIndex > 0) { carouselIndex--; updateCarousel(); } }
+function carouselNext() { if (carouselIndex < getMaxIndex()) { carouselIndex++; updateCarousel(); } }
+function renderDots() {
+  var dots = document.getElementById('carouselDots');
+  dots.innerHTML = '';
+  for (var i = 0; i <= getMaxIndex(); i++) {
+    var d = document.createElement('button');
+    d.className = 'carousel-dot ' + (i === carouselIndex ? 'active' : 'inactive');
+    d.setAttribute('data-i', i);
+    d.onclick = function() { carouselIndex = parseInt(this.getAttribute('data-i')); updateCarousel(); };
+    dots.appendChild(d);
+  }
+}
+
+// Touch swipe
+var touchStartX = null;
+var vp = document.getElementById('carouselViewport');
+vp.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+vp.addEventListener('touchend', function(e) {
+  if (touchStartX === null) return;
+  var diff = touchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 40) { diff > 0 ? carouselNext() : carouselPrev(); }
+  touchStartX = null;
+});
+
+function syncCarouselSize() {
+  visibleCards = getVisibleCards();
+  if (carouselIndex > getMaxIndex()) carouselIndex = getMaxIndex();
+  var pct = (100 / visibleCards) + '%';
+  document.querySelectorAll('.carousel-slide').forEach(function(s) { s.style.minWidth = pct; });
+  updateCarousel();
+}
+window.addEventListener('resize', syncCarouselSize);
+syncCarouselSize();
+
+// ═══════════════════ STOCK DATA ═══════════════════
+var stockProducts = [
+  { name: "Cotton Combed", stock: 12480, maxStock: 15000, status: "high", statusLabel: "Stok Aman", varian: ["20s","24s","28s","30s","40s"], image: "Image/cover homepage utama-03.png" },
+  { name: "CVC", stock: 6200, maxStock: 10000, status: "medium", statusLabel: "Stok Sedang", varian: ["20s","24s","30s"], image: "Image/cover homepage utama-01.png" },
+  { name: "Cotton Special", stock: 8750, maxStock: 12000, status: "high", statusLabel: "Stok Aman", varian: ["Versa Heavy","Elastech","24s Washed","Printing","Supreme"], image: "Image/cover homepage utama-04.png" },
+  { name: "Bamboo Cotton", stock: 4320, maxStock: 8000, status: "medium", statusLabel: "Stok Sedang", varian: ["30s"], image: "Image/cover homepage utama-03.png" },
+  { name: "Cotton Fleece", stock: 3400, maxStock: 6000, status: "medium", statusLabel: "Stok Sedang", varian: ["Cotton","TC / CVC"], image: "Image/cover homepage utama-06.png" },
+  { name: "Knitease Danball", stock: 1850, maxStock: 5000, status: "low", statusLabel: "Stok Terbatas", varian: ["M-TIIS Flexxair"], image: "Image/cover homepage utama-02.png" },
+];
+
+function renderStockCards() {
+  var grid = document.getElementById('stockGrid');
+  grid.innerHTML = stockProducts.map(function(p) {
+    var pct = Math.round((p.stock / p.maxStock) * 100);
+    var vars = p.varian.map(function(v) { return '<span class="stock-variant-tag">' + v + '</span>'; }).join('');
+    return '<div class="stock-card">' +
+      '<div class="stock-card-image">' +
+        '<img src="' + p.image + '" alt="' + p.name + '">' +
+        '<span class="stock-status ' + p.status + '">' + p.statusLabel + '</span>' +
+      '</div>' +
+      '<div class="stock-card-content">' +
+        '<div class="stock-card-header">' +
+          '<span class="stock-card-name">' + p.name + '</span>' +
+        '</div>' +
+        '<div class="stock-card-amount">' +
+          '<span class="stock-card-number">' + p.stock.toLocaleString('id-ID') + '</span>' +
+          '<span class="stock-card-unit">Kg</span>' +
+        '</div>' +
+        '<div class="stock-card-bar"><div class="stock-card-bar-fill ' + p.status + '" style="width:' + pct + '%"></div></div>' +
+        '<div class="stock-card-variants">' + vars + '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+// ═══════════════════ ANIMATED COUNTERS ═══════════════════
+function animateCounter(el, target, duration) {
+  duration = duration || 1200;
+  var start = performance.now();
+  function step(now) {
+    var progress = Math.min((now - start) / duration, 1);
+    var eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.floor(eased * target).toLocaleString('id-ID');
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function initCounters() {
+  var totalStock = stockProducts.reduce(function(a, b) { return a + b.stock; }, 0);
+  var totalKategori = stockProducts.length;
+  var totalVarian = stockProducts.reduce(function(a, b) { return a + b.varian.length; }, 0);
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        animateCounter(document.getElementById('totalStockNum'), totalStock);
+        animateCounter(document.getElementById('totalKategori'), totalKategori);
+        animateCounter(document.getElementById('totalVarian'), totalVarian);
+        obs.disconnect();
+      }
+    });
+  }, { threshold: 0.2 });
+  obs.observe(document.querySelector('.stock-summary'));
+}
+
+function updateSyncTime() {
+  var now = new Date();
+  var opts = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+  document.getElementById('syncTime').textContent = 'Sync terakhir: ' + now.toLocaleString('id-ID', opts);
+}
+
+// Smooth nav links
+document.querySelectorAll('.nav-link[href^="#"]').forEach(function(link) {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    var target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-link').forEach(function(l) { l.classList.remove('active'); });
+    this.classList.add('active');
+    closeMobileMenu();
+  });
+});
+
+// Init
+renderStockCards();
+initCounters();
+updateSyncTime();
+</script>
+</body>
+</html>
