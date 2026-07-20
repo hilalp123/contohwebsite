@@ -131,32 +131,129 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ═══════════════════ HERO ═══════════════════ */
 .hero {
-  padding: clamp(40px, 8vw, 72px) clamp(1rem, 4vw, 2rem) clamp(32px, 6vw, 56px);
-  max-width: 1120px; margin: 0 auto;
-  text-align: center;
+  position: relative;
+  width: 100%;
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-align: left;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    rgba(12, 74, 74, 0.92) 0%,
+    rgba(12, 74, 74, 0.75) 35%,
+    rgba(12, 74, 74, 0.35) 60%,
+    rgba(12, 74, 74, 0.1) 100%
+  );
+  z-index: 1;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(48px, 10vw, 80px) clamp(1.5rem, 5vw, 3rem);
 }
 .hero-badge {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--gold-light);
-  border: 1px solid rgba(200,169,110,0.3);
+  background: rgba(200, 169, 110, 0.2);
+  border: 1px solid rgba(200,169,110,0.4);
   border-radius: 99px; padding: 7px 18px; margin-bottom: 20px;
-  font-size: 12px; font-weight: 600; color: #8a6d1b;
+  font-size: 12px; font-weight: 600; color: var(--gold);
   letter-spacing: 0.04em;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 .hero h1 {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(28px, 7vw, 54px);
-  font-weight: 800; color: var(--teal-900);
-  line-height: 1.12; margin-bottom: 16px;
+  font-size: clamp(28px, 5vw, 50px);
+  font-weight: 800; color: var(--white);
+  line-height: 1.15; margin-bottom: 16px;
   letter-spacing: -0.02em;
+  max-width: 580px;
 }
-.hero h1 span { color: var(--teal-600); }
+.hero h1 span { color: var(--teal-300); }
 .hero p {
-  font-size: clamp(14px, 2.5vw, 17px);
-  color: var(--gray-500); max-width: 560px;
-  margin: 0 auto 28px; line-height: 1.7;
+  font-size: clamp(14px, 2vw, 17px);
+  color: rgba(255,255,255,0.75); max-width: 480px;
+  margin: 0 0 28px; line-height: 1.7;
 }
-.hero-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.hero-actions { display: flex; gap: 10px; justify-content: flex-start; flex-wrap: wrap; }
+.hero-actions .btn-primary {
+  background: var(--white);
+  color: var(--teal-900);
+}
+.hero-actions .btn-primary:hover {
+  background: var(--teal-100);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.2);
+}
+.hero-actions .btn-outline {
+  border-color: rgba(255,255,255,0.4);
+  color: var(--white);
+}
+.hero-actions .btn-outline:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.6);
+  color: var(--white);
+}
+
+/* Hero slider navigation */
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.hero-nav:hover { background: rgba(0,0,0,0.5); border-color: rgba(255,255,255,0.7); }
+.hero-nav.prev { left: 16px; }
+.hero-nav.next { right: 16px; }
+
+/* Hero slide indicators */
+.hero-indicators {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.hero-dot {
+  width: 32px; height: 4px;
+  border-radius: 2px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.hero-dot.active { background: var(--white); }
+.hero-dot.inactive { background: rgba(255,255,255,0.35); }
 
 /* ═══════════════════ BUTTONS ═══════════════════ */
 .btn {
@@ -189,6 +286,100 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: -0.01em;
 }
 .section-desc { color: var(--gray-500); font-size: clamp(13px, 2vw, 14px); margin-top: 6px; }
+
+/* ================= PROMO ================= */
+
+.promo-section{
+    max-width:1120px;
+    margin:auto;
+    padding:45px 20px;
+}
+
+.promo-wrapper{
+    position:relative;
+}
+
+.promo-viewport{
+    overflow:hidden;
+}
+
+.promo-track{
+    display:flex;
+    transition:.5s;
+}
+
+.promo-item{
+    flex:0 0 33.333%;
+    padding:8px;
+}
+
+.promo-item img{
+    width:100%;
+    border-radius:16px;
+    display:block;
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+.promo-nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:42px;
+    height:42px;
+    border:none;
+    border-radius:50%;
+    background:#0f766e;
+    color:#fff;
+    cursor:pointer;
+    z-index:10;
+}
+
+.promo-nav.prev{
+    left:-18px;
+}
+
+.promo-nav.next{
+    right:-18px;
+}
+
+.promo-dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+}
+
+.promo-dots span{
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#d1d5db;
+    cursor:pointer;
+}
+
+.promo-dots span.active{
+    background:#0f766e;
+}
+
+@media(max-width:768px){
+
+    .promo-item{
+        flex:0 0 100%;
+    }
+
+    .promo-nav{
+        display:none;
+    }
+
+}
+
+@media(min-width:769px) and (max-width:1024px){
+
+    .promo-item{
+        flex:0 0 50%;
+    }
+
+}
 
 /* ═══════════════════ CAROUSEL ═══════════════════ */
 .section-new {
@@ -429,6 +620,596 @@ button { font-family: inherit; cursor: pointer; }
   padding: 3px 10px; border-radius: 5px;
 }
 
+/* =======================
+      OUR PARTNERS
+========================== */
+.partners-header{
+    max-width:900px;
+    margin:0 auto 50px;
+    text-align:center;
+}
+
+.partners-header h2{
+
+    font-size:48px;
+    font-weight:700;
+    color:#0f766e;
+
+    margin:10px 0 18px;
+
+}
+
+.partners-header p{
+
+    font-size:18px;
+    color:#6b7280;
+
+    line-height:1.7;
+
+    max-width:700px;
+
+    margin:auto;
+
+}
+
+.partners-eyebrow{
+
+    display:block;
+
+    letter-spacing:3px;
+
+    font-size:13px;
+
+    color:#c49b42;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+}
+.partners-section{
+
+    padding:55px 0;
+
+    background:#fff;
+
+    overflow:hidden;
+
+}
+
+.section-header.center{
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+.partners-slider{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+}
+
+.partners-track{
+
+    display:flex;
+
+    align-items:center;
+
+    width:max-content;
+
+    animation:partnerMove 35s linear infinite;
+
+}
+
+.partner-item{
+    flex: 0 0 auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:0 28px;          /* smaller gap */
+    height:150px;            /* row height */
+}
+
+.partner-item img{
+    height:200px;             /* increase logo size */
+    width:auto;
+    max-width:none;
+    max-height:none;
+    object-fit:contain;
+    filter:grayscale(100%);
+    opacity:.8;
+    transition:.3s ease;
+}
+
+.partner-item img:hover{
+    filter:none;
+    opacity:1;
+    transform:scale(1.08);
+}
+@keyframes partnerMove{
+    from{
+        transform:translateX(0);
+    }
+    to{
+        transform:translateX(-50%);
+    }
+}
+
+/* ===== MOBILE PARTNERS (BIG LOGO VERSION) ===== */
+@media (max-width: 768px) {
+
+    .partners-section{
+        padding:40px 0;
+    }
+
+    .partners-header{
+        margin-bottom:28px;
+        padding:0 16px;
+    }
+
+    .partners-header h2{
+        font-size:34px;
+    }
+
+    .partners-header p{
+        font-size:15px;
+        line-height:1.6;
+    }
+
+    /* BIGGER LOGO + SMALLER GAP */
+    .partner-item{
+        flex:0 0 auto;
+        height:110px;          /* taller row */
+        padding:0 28px;        /* much smaller gap */
+        margin:0;              /* remove large spacing */
+    }
+
+    .partner-item img{
+        height:110px;           /* MUCH bigger logo */
+        width:auto;
+        max-width:none;
+        max-height:none;
+        object-fit:contain;
+    }
+
+    .partners-track{
+        gap:4px;               /* tiny extra spacing */
+        animation-duration:25s;
+    }
+}
+
+/* =========================================
+        TESTIMONIAL — SIMPLE & BRANDED
+========================================= */
+.testimonial-section{
+    position:relative;
+    overflow:hidden;
+    padding:clamp(64px, 9vw, 110px) 0;
+    background:
+        radial-gradient(900px 500px at 90% -10%, rgba(200,169,110,.14), transparent 60%),
+        radial-gradient(700px 400px at -10% 110%, rgba(45,212,191,.12), transparent 60%),
+        linear-gradient(160deg, #062a2a 0%, #0c4a4a 55%, #0f5e5e 100%);
+    color:#fff;
+    isolation:isolate;
+}
+/* Subtle grain/dots overlay */
+.testimonial-section::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
+    pointer-events:none;
+    z-index:0;
+}
+/* Single gold accent glow */
+.testimonial-section::after{
+    content:"";
+    position:absolute;
+    width:420px; height:420px;
+    top:20%; right:-120px;
+    background:radial-gradient(circle, rgba(200,169,110,.22), transparent 70%);
+    filter:blur(60px);
+    pointer-events:none;
+    z-index:0;
+}
+.testimonial-section .container{ position:relative; z-index:1; }
+
+/* ── Header ── */
+.testimonial-header{
+    text-align:center;
+    margin-bottom:clamp(36px, 5vw, 56px);
+    padding:0 20px;
+}
+.testimonial-header .section-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    color:#C8A96E;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    padding:7px 16px;
+    background:rgba(200,169,110,.1);
+    border:1px solid rgba(200,169,110,.3);
+    border-radius:99px;
+}
+.testimonial-header .section-eyebrow::before,
+.testimonial-header .section-eyebrow::after{
+    content:"";
+    width:5px; height:5px;
+    background:#C8A96E;
+    border-radius:50%;
+}
+.testimonial-header h2{
+    margin-top:18px;
+    font-size:clamp(26px, 4vw, 40px);
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-.02em;
+    line-height:1.2;
+}
+.testimonial-header h2 span{
+    background:linear-gradient(90deg, #5eead4, #C8A96E);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+.testimonial-header p{
+    margin:16px auto 0;
+    max-width:580px;
+    color:rgba(255,255,255,.7);
+    line-height:1.7;
+    font-size:clamp(14px, 1.5vw, 16px);
+}
+
+/* ── Layout ── */
+.testimonial-wrapper{
+    display:grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 440px);
+    justify-content:center;
+    align-items:center;
+    gap:clamp(28px, 4vw, 56px);
+    max-width:960px;
+    margin:0 auto;
+    padding:0 20px;
+}
+
+/* ── Video card (simple, brand accent, NO crop) ── */
+.tst-video-wrap{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+.tst-video{
+    position:relative;
+    width:100%;
+    max-width:380px;
+    border-radius:20px;
+    overflow:hidden;
+    background:#000;
+    box-shadow:
+        0 24px 50px rgba(0,0,0,.4),
+        0 0 0 1px rgba(255,255,255,.06),
+        0 0 0 8px rgba(255,255,255,.02);
+    transition:transform .4s ease;
+}
+.tst-video:hover{ transform:translateY(-4px); }
+
+/* Aspect ratios sized for FULL uncropped playback */
+.tst-video[data-type="ig"]{ aspect-ratio: 380 / 720; }        /* IG post embed w/ header + video + footer */
+.tst-video[data-type="gdrive"]{ aspect-ratio: 9 / 16; }        /* GDrive vertical video preview */
+
+.tst-video iframe{
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+    background:#000;
+    transition:opacity .3s ease;
+}
+
+/* Small gold badge on video */
+.tst-video-badge{
+    position:absolute;
+    top:14px; left:14px;
+    z-index:5;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 10px;
+    background:rgba(200,169,110,.95);
+    color:#0c4a4a;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    border-radius:6px;
+    box-shadow:0 4px 12px rgba(0,0,0,.3);
+    pointer-events:none;
+}
+.tst-video-badge svg{ width:10px; height:10px; }
+
+/* ── Info panel (current testimonial) ── */
+.tst-info{ color:#fff; min-width:0; }
+.tst-info-quote{
+    color:rgba(200,169,110,.9);
+    font-size:44px;
+    line-height:.6;
+    font-family:Georgia, serif;
+    margin-bottom:8px;
+    height:22px;
+}
+.tst-info-current h3{
+    font-size:clamp(20px, 2.4vw, 26px);
+    font-weight:700;
+    letter-spacing:-.02em;
+    margin-bottom:4px;
+}
+.tst-info-current .role{
+    color:rgba(255,255,255,.6);
+    font-size:14px;
+    margin-bottom:14px;
+}
+.tst-info-stars{
+    color:#C8A96E;
+    font-size:13px;
+    letter-spacing:3px;
+    line-height:1;
+}
+
+.tst-info-divider{
+    margin:22px 0 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+    color:rgba(200,169,110,.85);
+}
+.tst-info-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg, rgba(200,169,110,.35), transparent);
+}
+
+/* ── Chips selector (compact, 2-col grid) ── */
+.tst-selector{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:8px;
+}
+.tst-chip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 12px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:12px;
+    cursor:pointer;
+    transition:all .22s ease;
+    min-width:0;
+    text-align:left;
+    font-family:inherit;
+    color:inherit;
+    -webkit-tap-highlight-color:transparent;
+}
+.tst-chip:hover{
+    background:rgba(255,255,255,.08);
+    border-color:rgba(94,234,212,.35);
+    transform:translateY(-1px);
+}
+.tst-chip.active{
+    background:linear-gradient(135deg, rgba(15,118,110,.85), rgba(12,74,74,.9));
+    border-color:rgba(200,169,110,.55);
+    box-shadow:0 6px 20px rgba(0,0,0,.25);
+}
+.tst-chip-avatar{
+    flex-shrink:0;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:linear-gradient(135deg, #14b8a6, #0f766e);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-weight:700;
+    font-size:11px;
+    letter-spacing:.5px;
+    border:1.5px solid rgba(255,255,255,.18);
+}
+.tst-chip.active .tst-chip-avatar{
+    background:linear-gradient(135deg, #C8A96E, #a08246);
+    border-color:rgba(255,255,255,.28);
+}
+.tst-chip-name{
+    font-size:13px;
+    font-weight:600;
+    color:#fff;
+    line-height:1.3;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    min-width:0;
+}
+
+/* ═══════ Responsive ═══════ */
+@media (max-width: 992px){
+    .testimonial-wrapper{
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        max-width: 680px;
+        gap: 20px;
+        padding: 0 16px;
+        align-items: start;
+    }
+    .tst-video-wrap{ justify-content: center; }
+    .tst-video{ max-width: 100%; }
+
+    /* Hide info panel elements on mobile — chip aktif sudah menunjukkan siapa yang dipilih */
+    .tst-info-current,
+    .tst-info-quote,
+    .tst-info-divider { display: none; }
+
+    .tst-info{ text-align: left; min-width: 0; }
+
+    /* Chip list menjadi 1 kolom vertikal di samping video */
+    .tst-selector{
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+@media (max-width: 520px){
+    .testimonial-wrapper{ gap: 12px; padding: 0 12px; }
+    .tst-video-badge{
+        top: 8px; left: 8px;
+        padding: 4px 8px;
+        font-size: 9px;
+        letter-spacing: 1px;
+        gap: 4px;
+    }
+    .tst-video-badge svg{ width: 9px; height: 9px; }
+
+    .tst-selector{ gap: 6px; }
+    .tst-chip{
+        padding: 8px 9px;
+        gap: 7px;
+        border-radius: 10px;
+    }
+    .tst-chip-avatar{ width: 28px; height: 28px; font-size: 9px; }
+    .tst-chip-name{ font-size: 11px; }
+}
+@media (max-width: 360px){
+    .tst-chip{ padding: 7px 8px; gap: 6px; }
+    .tst-chip-avatar{ width: 26px; height: 26px; }
+    .tst-chip-name{ font-size: 10px; }
+}
+
+/* ═══════════════════ ARTIKEL / BLOG SECTION ═══════════════════ */
+.section-artikel {
+  padding: clamp(40px, 6vw, 64px) clamp(1rem, 4vw, 2rem);
+  max-width: 1120px; margin: 0 auto;
+}
+.artikel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.artikel-card {
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+.artikel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--teal-200);
+}
+.artikel-card-img {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--teal-900);
+}
+.artikel-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.artikel-card:hover .artikel-card-img img { transform: scale(1.05); }
+.artikel-card-img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%);
+  pointer-events: none;
+}
+.artikel-category {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--teal-800);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 9px; border-radius: 5px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.artikel-card-body {
+  padding: 14px 16px 16px;
+  display: flex; flex-direction: column;
+  flex: 1; gap: 8px;
+}
+.artikel-date {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 500; color: var(--gray-500);
+}
+.artikel-date svg { width: 12px; height: 12px; flex-shrink: 0; }
+.artikel-card-body h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal-900);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+.artikel-card:hover .artikel-card-body h3 { color: var(--teal-700); }
+.artikel-cta {
+  margin-top: auto; padding-top: 4px;
+  font-size: 12px; font-weight: 600;
+  color: var(--teal-700);
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.artikel-cta svg {
+  width: 12px; height: 12px;
+  transition: transform 0.25s;
+}
+.artikel-card:hover .artikel-cta svg { transform: translateX(3px); }
+
+/* CTA footer of section */
+.artikel-footer-cta {
+  display: flex; justify-content: center;
+  margin-top: 28px;
+}
+.btn-artikel-all {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 11px 22px;
+  border: 2px solid var(--teal-700);
+  color: var(--teal-700);
+  background: transparent;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  transition: all 0.25s;
+}
+.btn-artikel-all:hover {
+  background: var(--teal-700);
+  color: var(--white);
+  box-shadow: 0 6px 20px rgba(15,118,110,0.25);
+}
+.btn-artikel-all svg { width: 14px; height: 14px; transition: transform 0.25s; }
+.btn-artikel-all:hover svg { transform: translateX(3px); }
+
 /* ═══════════════════ CTA ═══════════════════ */
 .section-cta {
   padding: clamp(40px, 6vw, 64px) clamp(1rem, 4vw, 2rem);
@@ -475,8 +1256,20 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ═══════════════════ RESPONSIVE — TABLET ═══════════════════ */
 @media (max-width: 1024px) {
+  .hero { min-height: 440px; }
+  .hero h1 { font-size: clamp(26px, 4.5vw, 40px); }
+  .hero-overlay {
+    background: linear-gradient(
+      100deg,
+      rgba(12, 74, 74, 0.92) 0%,
+      rgba(12, 74, 74, 0.8) 40%,
+      rgba(12, 74, 74, 0.45) 70%,
+      rgba(12, 74, 74, 0.2) 100%
+    );
+  }
   .best-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .stock-grid { grid-template-columns: repeat(2, 1fr); }
+  .artikel-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 
 /* ═══════════════════ RESPONSIVE — MOBILE ═══════════════════ */
@@ -502,6 +1295,13 @@ button { font-family: inherit; cursor: pointer; }
 
   .section-header { flex-direction: column; align-items: flex-start; }
   .carousel-controls { align-self: flex-end; margin-top: -40px; }
+
+  .artikel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .artikel-card-body { padding: 12px 12px 14px; gap: 6px; }
+  .artikel-card-body h3 { font-size: 13px; -webkit-line-clamp: 3; }
+  .artikel-date { font-size: 10px; }
+  .artikel-category { font-size: 9px; padding: 3px 7px; top: 8px; left: 8px; }
+  .artikel-cta { font-size: 11px; }
 }
 
 @media (max-width: 480px) {
@@ -537,7 +1337,17 @@ button { font-family: inherit; cursor: pointer; }
   .best-sold-value { font-size: 16px; }
   .best-trend { font-size: 11px; padding: 3px 6px; }
 
-  .hero-actions { flex-direction: column; align-items: center; }
+  .hero { min-height: 400px; }
+  .hero-content { padding: 40px 1.25rem; }
+  .hero h1 { font-size: 24px; max-width: 100%; }
+  .hero p { font-size: 13px; max-width: 100%; }
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-nav { width: 36px; height: 36px; }
+  .hero-nav.prev { left: 8px; }
+  .hero-nav.next { right: 8px; }
+  .hero-indicators { bottom: 16px; }
+  .hero-dot { width: 24px; height: 3px; }
   .btn { width: 100%; justify-content: center; }
 
   .cta-actions { flex-direction: column; align-items: center; }
@@ -549,6 +1359,9 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width: 360px) {
   .stock-grid { grid-template-columns: 1fr; }
   .best-grid { grid-template-columns: 1fr; }
+  .artikel-grid { grid-template-columns: 1fr; }
+  .artikel-card-img { aspect-ratio: 16 / 9; }
+  .artikel-card-body h3 { font-size: 15px; }
 }
 </style>
 </head>
@@ -558,8 +1371,8 @@ button { font-family: inherit; cursor: pointer; }
 <nav class="navbar">
   <div class="nav-brand">
     <div class="nav-logo">F</div>
-    <span class="nav-title">fabriku</span>
-    <span class="nav-badge">Member</span>
+    <span class="nav-title">Fabriku</span>
+    <span class="nav-badge">By Kenari</span>
   </div>
   <div class="nav-links">
     <a href="#new" class="nav-link">Produk Baru</a>
@@ -579,20 +1392,79 @@ button { font-family: inherit; cursor: pointer; }
 </div>
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
-<section class="hero fade-up">
-  <div class="hero-badge">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-    Akses Eksklusif Member
+<section class="hero" id="heroSection">
+  <!-- Background Image Slider -->
+  <div class="hero-bg">
+    <img id="heroBgImg" src="Image/kantor 3.jpg" alt="Fabriku Hero Background">
   </div>
-  <h1>Duluan Tahu,<br><span>Duluan Dapat.</span></h1>
-  <p>Halaman khusus pelanggan setia Fabriku. Cek produk terbaru, pantau stok langsung, dan lihat kain paling laris pilihan pelanggan konveksi seluruh Indonesia.</p>
-  <div class="hero-actions">
-    <a href="#new" class="btn btn-primary">
-      Lihat Produk Baru
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-    <a href="#stock" class="btn btn-outline">Cek Stok Sekarang</a>
+  <div class="hero-overlay"></div>
+
+  <!-- Left-aligned Content -->
+  <div class="hero-content fade-up">
+    <div class="hero-badge">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c8a96e" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Est Since 1967
+    </div>
+    <h1>Fabriku By Kenari<br><span>Toko Bahan Kaos & Kain Premium Sejak 1967</span></h1>
+    <p>Dapatkan Informasi Terbaru Tentang Produk & Penawaran Khusus Terbaik</p>
+    <div class="hero-actions">
+      <a href="#new" class="btn btn-primary">
+        Lihat Produk Baru
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#stock" class="btn btn-outline">Cek Stok Sekarang</a>
+    </div>
   </div>
+
+  <!-- Slider Navigation Arrows -->
+  <button class="hero-nav prev" onclick="heroSliderPrev()" aria-label="Previous slide">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button class="hero-nav next" onclick="heroSliderNext()" aria-label="Next slide">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+
+  <!-- Slide Indicators -->
+  <div class="hero-indicators" id="heroIndicators"></div>
+</section>
+
+<!-- ===================== INFORMASI & PROMO ===================== -->
+<section class="promo-section reveal" id="promo">
+
+    <div class="section-header">
+        <div>
+            <span class="section-eyebrow gold">Promo Terbaru</span>
+            <h2 class="section-title">Informasi & Promo</h2>
+            <p class="section-desc">
+                Dapatkan promo terbaru dan informasi penting dari Fabriku.
+            </p>
+        </div>
+    </div>
+    <div class="promo-wrapper">
+        <button class="promo-nav prev" onclick="promoPrev()">
+            &#10094;
+        </button>
+        <div class="promo-viewport">
+            <div class="promo-track" id="promoTrack">
+                <div class="promo-item">
+                    <img src="Image/Diskon 3 Persen.jpg">
+                </div>
+                <div class="promo-item">
+                    <img src="Image/Soft Opening Surabaya.jpg">
+                </div>
+                <div class="promo-item">
+                    <img src="Image/Starterpack.jpg">
+                </div>
+                <div class="promo-item">
+                    <img src="Image/Flexair Pro.jpg">
+                </div>
+            </div>
+        </div>
+        <button class="promo-nav next" onclick="promoNext()">
+            &#10095;
+        </button>
+    </div>
+    <div class="promo-dots" id="promoDots"></div>
 </section>
 
 <!-- ═══════════════════ NEW PRODUCTS ═══════════════════ -->
@@ -708,6 +1580,146 @@ button { font-family: inherit; cursor: pointer; }
   </div>
 </section>
 
+<!-- ================= OUR PARTNERS ================= -->
+
+<section class="partners-section reveal">
+
+    <div class="partners-header">
+    <span class="partners-eyebrow">
+        TRUSTED BY
+    </span>
+    <h2>Our Partners</h2>
+    <p>
+        Dipercaya oleh banyak Brand Clothing, Distro, UMKM dan Perusahaan di Indonesia.
+    </p>
+</div>
+    <div class="partners-slider">
+        <div class="partners-track">
+            <!-- Logo -->
+            <div class="partner-item">
+                <img src="Image/Partners/Bloods.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Dobujack.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Maternal.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/SSST.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Silverside.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Geoffmax.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Vearst.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Benid Son.png">
+            </div>
+            <!-- duplicate supaya looping mulus -->
+            <div class="partner-item">
+                <img src="Image/Partners/Bloods.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Dobujack.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Maternal.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/SSST.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Silverside.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Geoffmax.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Vearst.png">
+            </div>
+            <div class="partner-item">
+                <img src="Image/Partners/Benid Son.png">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =========================================
+            TESTIMONIAL SECTION
+========================================== -->
+
+<section class="testimonial-section">
+    <div class="container">
+        <div class="testimonial-header">
+            <span class="section-eyebrow">TESTIMONIALS</span>
+            <h2>Apa Kata Mereka <span>Tentang Fabriku?</span></h2>
+            <p>
+                Dengarkan pengalaman pelanggan, owner brand clothing,
+                konveksi, dan UMKM yang telah mempercayakan kebutuhan kainnya kepada Fabriku.
+            </p>
+        </div>
+
+        <div class="testimonial-wrapper">
+            <!-- LEFT — Video (uncropped, natural aspect) -->
+            <div class="tst-video-wrap">
+                <div class="tst-video" id="testimonialScreen" data-type="ig">
+                    <div class="tst-video-badge">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Testimoni</span>
+                    </div>
+                    <iframe
+                        id="testimonialFrame"
+                        src=""
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- RIGHT — Info + Chip selector -->
+            <div class="tst-info">
+                <div class="tst-info-current" id="testimonialInfo">
+                    <div class="tst-info-quote">&ldquo;</div>
+                    <h3 id="tstName">—</h3>
+                    <div class="role" id="tstRole">—</div>
+                    <div class="tst-info-stars">★★★★★</div>
+                </div>
+
+                <div class="tst-info-divider">Pilih Testimoni</div>
+
+                <div class="tst-selector" id="testimonialList"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════ ARTIKEL / INFORMASI BAHAN ═══════════════════ -->
+<section class="section-artikel reveal" id="artikel">
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow gold">Info & Edukasi</span>
+      <h2 class="section-title">Informasi Bahan Kaos &amp; Kain</h2>
+      <p class="section-desc">Panduan, tips, dan artikel terbaru seputar bahan kaos &amp; kain untuk brand kamu.</p>
+    </div>
+  </div>
+
+  <div class="artikel-grid" id="artikelGrid"></div>
+
+  <div class="artikel-footer-cta">
+    <a href="https://fabriku.com/blog" target="_blank" rel="noopener" class="btn-artikel-all">
+      Lihat Semua Artikel
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
 <!-- ═══════════════════ CTA ═══════════════════ -->
 <section class="section-cta reveal">
   <div class="cta-box">
@@ -791,6 +1803,89 @@ const revealObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+let promoIndex = 0;
+
+function promoVisible(){
+
+    if(window.innerWidth<=768) return 1;
+
+    if(window.innerWidth<=1024) return 2;
+
+    return 3;
+
+}
+
+function promoMax(){
+
+    return document.querySelectorAll('.promo-item').length-promoVisible();
+
+}
+
+function updatePromo(){
+
+    const visible=promoVisible();
+
+    document.getElementById("promoTrack").style.transform=
+    `translateX(-${promoIndex*(100/visible)}%)`;
+
+    renderPromoDots();
+
+}
+
+function promoNext(){
+
+    if(promoIndex<promoMax())
+        promoIndex++;
+    else
+        promoIndex=0;
+
+    updatePromo();
+
+}
+
+function promoPrev(){
+
+    if(promoIndex>0)
+        promoIndex--;
+    else
+        promoIndex=promoMax();
+
+    updatePromo();
+
+}
+
+function renderPromoDots(){
+
+    const dots=document.getElementById("promoDots");
+
+    dots.innerHTML="";
+
+    for(let i=0;i<=promoMax();i++){
+
+        let d=document.createElement("span");
+
+        if(i==promoIndex)
+            d.classList.add("active");
+
+        d.onclick=()=>{
+
+            promoIndex=i;
+
+            updatePromo();
+
+        }
+
+        dots.appendChild(d);
+
+    }
+
+}
+
+window.addEventListener("resize",updatePromo);
+
+setInterval(promoNext,5000);
+
+updatePromo();
 // ═══════════════════ CAROUSEL ═══════════════════
 let carouselIndex = 0;
 let visibleCards = 3;
@@ -927,10 +2022,225 @@ document.querySelectorAll('.nav-link[href^="#"]').forEach(function(link) {
   });
 });
 
+// ═══════════════════ HERO SLIDER ═══════════════════
+var heroSlides = [
+  { image: 'Image/kantor 3.jpg', alt: 'Kantor Fabriku' },
+  { image: 'Image/Kantor 2.jpg', alt: 'Kantor 2' },
+  { image: 'Image/Kantor Kenari Front.webp', alt: 'kantor 3' },
+  { image: 'Image/Kantor 4.jpg', alt: 'kantor 4' },
+];
+var heroIndex = 0;
+var heroAutoTimer = null;
+
+function updateHeroSlider() {
+  var img = document.getElementById('heroBgImg');
+  img.style.opacity = '0';
+  setTimeout(function() {
+    img.src = heroSlides[heroIndex].image;
+    img.alt = heroSlides[heroIndex].alt;
+    img.style.opacity = '1';
+  }, 300);
+  renderHeroDots();
+}
+
+function heroSliderNext() {
+  heroIndex = (heroIndex + 1) % heroSlides.length;
+  updateHeroSlider();
+  resetHeroAuto();
+}
+
+function heroSliderPrev() {
+  heroIndex = (heroIndex - 1 + heroSlides.length) % heroSlides.length;
+  updateHeroSlider();
+  resetHeroAuto();
+}
+
+function renderHeroDots() {
+  var container = document.getElementById('heroIndicators');
+  container.innerHTML = '';
+  for (var i = 0; i < heroSlides.length; i++) {
+    var dot = document.createElement('button');
+    dot.className = 'hero-dot ' + (i === heroIndex ? 'active' : 'inactive');
+    dot.setAttribute('data-i', i);
+    dot.setAttribute('aria-label', 'Slide ' + (i + 1));
+    dot.onclick = function() {
+      heroIndex = parseInt(this.getAttribute('data-i'));
+      updateHeroSlider();
+      resetHeroAuto();
+    };
+    container.appendChild(dot);
+  }
+}
+
+function startHeroAuto() {
+  heroAutoTimer = setInterval(heroSliderNext, 5000);
+}
+
+function resetHeroAuto() {
+  clearInterval(heroAutoTimer);
+  startHeroAuto();
+}
+
+// Hero touch swipe
+var heroTouchStartX = null;
+var heroEl = document.getElementById('heroSection');
+heroEl.addEventListener('touchstart', function(e) { heroTouchStartX = e.touches[0].clientX; }, { passive: true });
+heroEl.addEventListener('touchend', function(e) {
+  if (heroTouchStartX === null) return;
+  var diff = heroTouchStartX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 50) { diff > 0 ? heroSliderNext() : heroSliderPrev(); }
+  heroTouchStartX = null;
+});
+
+// Add transition to hero bg image
+(function() {
+  var img = document.getElementById('heroBgImg');
+  img.style.transition = 'opacity 0.4s ease';
+})();
+
+renderHeroDots();
+startHeroAuto();
+
+// ═══════════════════ TESTIMONIALS ═══════════════════
+// Data-driven testimonial list.
+// - type: 'ig'     → Instagram post/reel. videoId = post ID (from URL /p/POST_ID/)
+// - type: 'gdrive' → Google Drive video.  videoId = file ID (from URL /file/d/FILE_ID/)
+// Ganti GDRIVE_FILE_ID_X dengan File ID Google Drive yang sesungguhnya.
+var testimonials = [
+    { name: "SixAntemMeridiem",       role: "Komunitas Running Bandung",          type: "gdrive",     videoId: "1WnkeyuLvtq3SrZH4wGvgvdWD2CK94Dz6" },
+    { name: "Rio Hefriyanto",  role: "Owner Insurgent Club",            type: "ig",     videoId: "DZW-QKip77I" },
+    { name: "Christian Kesu",  role: "Founder Sekolah Sablon Indonesia", type: "ig",     videoId: "DamtpgYtBHy" },
+    { name: "Dion",            role: "Noid Studio",                     type: "ig",     videoId: "DXdR7CakTQJ" },
+    { name: "Dwi",             role: "Index Screen Printing",           type: "gdrive", videoId: "1q2X7tMRUn7Ju0HTsog6d7qiVN_LkWSD6" },
+    { name: "Raka",            role: "Genyo Sablon",                    type: "gdrive", videoId: "1YFQWswk9vd8Fnc8CRDN1qO8mCgAn_Eh3" },
+];
+
+function getInitials(name){
+    return name.split(/\s+/).filter(Boolean).slice(0,2).map(function(w){ return w[0].toUpperCase(); }).join('');
+}
+function getEmbedUrl(t){
+    if (t.type === 'ig')     return 'https://www.instagram.com/p/' + t.videoId + '/embed/';
+    if (t.type === 'gdrive') return 'https://drive.google.com/file/d/' + t.videoId + '/preview';
+    return '';
+}
+
+function renderTestimonials(){
+    var list = document.getElementById('testimonialList');
+    list.innerHTML = testimonials.map(function(t, i){
+        return '<button type="button" class="tst-chip' + (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
+            '<span class="tst-chip-avatar">' + getInitials(t.name) + '</span>' +
+            '<span class="tst-chip-name">' + t.name + '</span>' +
+        '</button>';
+    }).join('');
+    list.querySelectorAll('.tst-chip').forEach(function(chip){
+        chip.addEventListener('click', function(){
+            selectTestimonial(parseInt(this.getAttribute('data-index')));
+        });
+    });
+    // load first video
+    selectTestimonial(0, true);
+}
+
+function selectTestimonial(index, skipAnim){
+    var t = testimonials[index];
+    if (!t) return;
+    var frame  = document.getElementById('testimonialFrame');
+    var screen = document.getElementById('testimonialScreen');
+    var nameEl = document.getElementById('tstName');
+    var roleEl = document.getElementById('tstRole');
+    var url    = getEmbedUrl(t);
+
+    // Update active chip
+    document.querySelectorAll('.tst-chip').forEach(function(c, i){
+        c.classList.toggle('active', i === index);
+    });
+
+    // Update info panel text
+    nameEl.textContent = t.name;
+    roleEl.textContent = t.role;
+
+    if (skipAnim){
+        screen.setAttribute('data-type', t.type);
+        frame.src = url;
+        return;
+    }
+    frame.style.opacity = '0';
+    setTimeout(function(){
+        screen.setAttribute('data-type', t.type);
+        frame.src = url;
+        frame.style.opacity = '1';
+    }, 200);
+}
+
+renderTestimonials();
+
+// ═══════════════════ ARTIKEL / BLOG ═══════════════════
+// Data manual — update array ini untuk mengganti artikel yang tampil di homepage.
+// Ambil 4 artikel terbaru dari https://fabriku.com/blog secara manual.
+var artikelData = [
+  {
+    title: "Kenapa Kaos Warna Hitam Populer? Simak 7 Alasan di Baliknya",
+    url: "https://fabriku.com/blog/kenapa-kaos-warna-hitam-populer",
+    image: "https://fabriku.com/storage/uploads/YbXEnM6ZD0iV4FiGdORGhojPyW7syHBXrFPKEGLS.png",
+    date: "15 Jul 2025",
+    category: "Umum"
+  },
+  {
+    title: "CVC Lacoste Dusty Rose: Bahan Premium untuk Fashion Elegan",
+    url: "https://fabriku.com/blog/kain-cvc-lacoste-fabric-dusty-rose",
+    image: "https://fabriku.com/storage/uploads/ERiLmr9JbzzAVCGkYSZuUgWV5KFiqrBv5NhFMKNK.png",
+    date: "13 Jul 2025",
+    category: "Umum"
+  },
+  {
+    title: "Kenali Apa itu Bahan Oxford: Pengertian, Kelebihan, Kekurangan, dan Kegunaannya",
+    url: "https://fabriku.com/blog/apa-itu-bahan-oxford",
+    image: "https://fabriku.com/storage/uploads/WIPM27qqY4vMxnrWIK6B7MdqfolhRww4vyugkJIV.webp",
+    date: "08 Jul 2025",
+    category: "Umum"
+  },
+  {
+    title: "Bahan Katun Mikro: Kenapa Banyak Brand Memilih Kain Ini?",
+    url: "https://fabriku.com/blog/bahan-katun-mikro-kenapa-banyak-brand-memilih-kain-ini",
+    image: "https://fabriku.com/storage/uploads/aJ8SjiFHqTAXrjq6KLMibBimttfo6lkkTa9tk3E4.png",
+    date: "30 Jun 2025",
+    category: "Bahan"
+  }
+];
+
+function renderArtikelCards() {
+  var grid = document.getElementById('artikelGrid');
+  grid.innerHTML = artikelData.map(function(a) {
+    var img = a.image
+      ? '<img src="' + a.image + '" alt="' + a.title.replace(/"/g,'&quot;') + '" loading="lazy" onerror="this.style.display=\'none\'">'
+      : '';
+    var cat = a.category
+      ? '<span class="artikel-category">' + a.category + '</span>'
+      : '';
+    var date = a.date
+      ? '<span class="artikel-date">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>' +
+          a.date +
+        '</span>'
+      : '';
+    return '<a class="artikel-card" href="' + a.url + '" target="_blank" rel="noopener">' +
+      '<div class="artikel-card-img">' + cat + img + '</div>' +
+      '<div class="artikel-card-body">' +
+        date +
+        '<h3>' + a.title + '</h3>' +
+        '<span class="artikel-cta">Baca Selengkapnya ' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+        '</span>' +
+      '</div>' +
+    '</a>';
+  }).join('');
+}
+
 // Init
 renderStockCards();
 initCounters();
 updateSyncTime();
+renderArtikelCards();
 </script>
 </body>
 </html>
