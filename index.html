@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Fabriku Member — Akses Eksklusif Pelanggan Setia</title>
+<title>Fabriku By Kenari | Toko Bahan Kaos & Kain Terbaik Sejak 1967</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -41,12 +41,98 @@
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-  background: var(--gray-50);
+  background-color: #f7faf9;
+  /* Clean & light: a soft near-white base with faint brand-tinted
+     ambient washes for gentle depth (no heavy texture). */
+  background-image:
+    radial-gradient(ellipse 1000px 640px at 4% 2%,  rgba(15,118,110,0.05), transparent 60%),
+    radial-gradient(ellipse 900px 620px at 100% 12%, rgba(200,169,110,0.06), transparent 62%),
+    radial-gradient(ellipse 1100px 760px at 50% 108%, rgba(15,118,110,0.045), transparent 66%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0;
+  background-attachment: fixed, fixed, fixed;
   color: var(--dark);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   padding-bottom: 0;
+  position: relative;
+}
+/* Extra floating ornaments layered above the base pattern */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+body::before {
+  top: 20vh; left: -10vw;
+  width: 40vw; height: 40vw;
+  background: radial-gradient(circle, rgba(20,184,166,0.06), transparent 65%);
+}
+body::after {
+  bottom: 5vh; right: -10vw;
+  width: 45vw; height: 45vw;
+  background: radial-gradient(circle, rgba(200,169,110,0.055), transparent 65%);
+}
+/* Ensure all page sections sit above the ambient layer */
+.navbar, section, footer, .bottom-nav { position: relative; z-index: 1; }
+
+/* ═══════════════════ SECTION DECOR (dividers + floating accents) ═══════════════════ */
+
+/* Wavy divider element (place between sections) */
+.section-divider {
+  position: relative;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  margin-top: -10px;
+  margin-bottom: -10px;
+}
+.section-divider svg {
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+.section-divider.tilt-up svg { transform: scaleY(-1); }
+
+/* Floating decorative accents (dots cluster / circle ring) — placed inside a section */
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+.deco svg { display: block; width: 100%; height: 100%; }
+
+/* Ensure section-inner content sits above deco */
+.section-new > *, .section-recommended > *, .section-best > *,
+.section-artikel > *, .promo-section > * { position: relative; z-index: 1; }
+
+/* Section tint bands — subtle alternating "cards" so sections feel grouped */
+.section-tint {
+  position: relative;
+}
+.section-tint::before {
+  content: '';
+  position: absolute;
+  inset: 24px 3vw;
+  background: rgba(255,255,255,0.72);
+  border: 1px solid rgba(15,118,110,0.08);
+  border-radius: 24px;
+  box-shadow: 0 6px 28px rgba(15,118,110,0.06);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 0;
+}
+@media (max-width: 768px) {
+  .section-tint::before { inset: 12px 8px; border-radius: 18px; }
 }
 img { display: block; max-width: 100%; }
 a { text-decoration: none; color: inherit; }
@@ -55,79 +141,239 @@ button { font-family: inherit; cursor: pointer; }
 /* ═══════════════════ NAVBAR ═══════════════════ */
 .navbar {
   position: sticky; top: 0; z-index: 100;
-  background: rgba(255,255,255,0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--white);
   border-bottom: 1px solid var(--gray-200);
-  padding: 0 clamp(1rem, 4vw, 2rem);
-  height: 60px;
+  padding: 0 clamp(1rem, 3vw, 2.25rem);
+  height: 72px;
   display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
 }
-.nav-brand { display: flex; align-items: center; gap: 8px; }
-.nav-logo {
-  width: 34px; height: 34px; border-radius: var(--radius-sm);
-  background: var(--teal-700);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--white); font-weight: 800; font-size: 15px;
-  font-family: 'Poppins', sans-serif;
+.nav-brand { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-logo-img {
+  height: 42px; width: auto; display: block;
   flex-shrink: 0;
+  transition: transform 0.2s ease;
 }
-.nav-title { font-weight: 700; font-size: 17px; color: var(--teal-900); letter-spacing: -0.02em; }
-.nav-badge {
-  background: linear-gradient(135deg, var(--gold), #b8944e);
-  color: var(--white); font-size: 9px; font-weight: 700;
-  padding: 3px 8px; border-radius: 4px;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  flex-shrink: 0;
-}
-.nav-links { display: flex; gap: 4px; }
+.nav-brand:hover .nav-logo-img { transform: scale(1.03); }
+
+.nav-links { display: flex; gap: 6px; flex: 1; justify-content: center; }
 .nav-link {
-  padding: 7px 14px; border-radius: var(--radius-sm);
-  font-size: 13px; font-weight: 500; border: none;
-  background: transparent; color: var(--gray-500);
-  transition: all 0.2s; white-space: nowrap;
+  padding: 9px 16px; border-radius: 8px;
+  font-size: 14px; font-weight: 600; border: none;
+  background: transparent; color: var(--gray-700);
+  transition: background 0.18s ease, color 0.18s ease;
+  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
 }
 .nav-link:hover { background: var(--teal-50); color: var(--teal-700); }
-.nav-link.active { background: var(--teal-700); color: var(--white); }
+.nav-link.active { background: var(--teal-50); color: var(--teal-700); }
+.nav-link .chev {
+  width: 12px; height: 12px; flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+/* ═══════════════════ NAV DROPDOWN ═══════════════════ */
+.nav-item { position: relative; }
+.nav-item .nav-link { cursor: pointer; }
+
+.nav-dropdown {
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 220px;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+  padding: 6px;
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 110;
+}
+/* Invisible bridge so hover doesn't drop between link and menu */
+.nav-dropdown::before {
+  content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px;
+}
+.nav-item:hover > .nav-dropdown,
+.nav-item:focus-within > .nav-dropdown,
+.nav-item.open > .nav-dropdown {
+  opacity: 1; visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+.nav-item:hover > .nav-link,
+.nav-item.open > .nav-link { background: var(--teal-50); color: var(--teal-700); }
+.nav-item:hover > .nav-link .chev,
+.nav-item.open > .nav-link .chev { transform: rotate(180deg); }
+
+.nav-dropdown a {
+  display: block;
+  padding: 10px 14px; border-radius: 8px;
+  font-size: 14px; font-weight: 500; color: var(--gray-700);
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.nav-dropdown a:hover {
+  background: var(--teal-50); color: var(--teal-700);
+}
+
+/* Nav CTA cluster (WhatsApp + Login) */
+.nav-cta { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.nav-wa {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px; border-radius: 999px;
+  background: #25d366; color: var(--white);
+  font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+  border: none;
+  box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+.nav-wa:hover { background: #1fb857; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,211,102,0.45); }
+.nav-wa svg { width: 16px; height: 16px; }
+.nav-login {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 16px; border-radius: 999px;
+  background: transparent; color: var(--teal-800);
+  font-size: 13px; font-weight: 700;
+  border: 1.5px solid var(--teal-700);
+  transition: all 0.2s; white-space: nowrap;
+  text-decoration: none;
+}
+.nav-login:hover { background: var(--teal-700); color: var(--white); }
+.nav-login svg { width: 15px; height: 15px; }
 
 /* Mobile hamburger */
 .nav-hamburger {
-  display: none; width: 36px; height: 36px; border: none;
-  background: transparent; flex-direction: column;
+  display: none; width: 40px; height: 40px; border: none;
+  background: var(--teal-50); border-radius: 10px;
+  flex-direction: column;
   align-items: center; justify-content: center; gap: 5px;
-  cursor: pointer;
+  cursor: pointer; flex-shrink: 0;
 }
 .nav-hamburger span {
-  display: block; width: 20px; height: 2px;
+  display: block; width: 18px; height: 2px;
   background: var(--teal-900); border-radius: 2px;
   transition: all 0.3s;
 }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Mobile top-right WA quick access */
+.nav-wa-mobile {
+  display: none;
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #25d366; color: var(--white);
+  align-items: center; justify-content: center;
+  border: none; cursor: pointer; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(37,211,102,0.35);
+}
+.nav-wa-mobile svg { width: 20px; height: 20px; }
+
+/* Mobile drawer menu */
 .mobile-menu {
-  display: none; position: fixed; top: 60px; left: 0; right: 0;
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
   background: var(--white); border-bottom: 1px solid var(--gray-200);
-  padding: 12px 1rem; z-index: 99;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  padding: 16px 1rem 20px; z-index: 99;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  max-height: calc(100vh - 68px);
+  overflow-y: auto;
 }
 .mobile-menu.open { display: flex; flex-direction: column; gap: 4px; }
-.mobile-menu .nav-link { padding: 12px 16px; border-radius: 10px; font-size: 15px; }
+.mobile-menu .nav-link {
+  padding: 14px 16px; border-radius: 10px;
+  font-size: 15px; color: var(--gray-800, #1f2937);
+  border-bottom: 1px solid var(--gray-100);
+  border-radius: 0;
+  justify-content: space-between;
+  width: 100%;
+}
+.mobile-menu .nav-link:last-of-type { border-bottom: none; }
+
+/* Mobile dropdown group */
+.m-group { border-bottom: 1px solid var(--gray-100); }
+.m-group:last-child { border-bottom: none; }
+.m-group-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  width: 100%; padding: 14px 16px;
+  background: transparent; border: none; cursor: pointer;
+  font-family: inherit; font-size: 15px; font-weight: 600;
+  color: var(--gray-800, #1f2937);
+}
+.m-group-toggle .chev {
+  width: 16px; height: 16px; color: var(--teal-700);
+  transition: transform 0.25s ease;
+}
+.m-group.open .m-group-toggle .chev { transform: rotate(180deg); }
+.m-group.open .m-group-toggle { color: var(--teal-700); }
+.m-submenu {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: var(--teal-50);
+}
+.m-group.open .m-submenu { max-height: 600px; }
+.m-submenu a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px 12px 32px;
+  font-size: 14px; font-weight: 500;
+  color: var(--gray-700); text-decoration: none;
+  border-top: 1px solid rgba(15,118,110,0.08);
+}
+.m-submenu a::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--teal-500); flex-shrink: 0;
+}
+.m-submenu a:active { background: var(--teal-100); }
+.mobile-menu-cta { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--gray-100); }
+.mobile-menu .nav-wa,
+.mobile-menu .nav-login { justify-content: center; padding: 13px 16px; font-size: 14px; }
+
+/* Backdrop when drawer open */
+.mobile-menu-backdrop {
+  display: none;
+  position: fixed; top: 68px; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 98;
+}
+.mobile-menu-backdrop.open { display: block; }
 
 /* Mobile bottom nav */
 .bottom-nav {
   display: none; position: fixed; bottom: 0; left: 0; right: 0;
   background: var(--white); border-top: 1px solid var(--gray-200);
   z-index: 100; padding: 6px 0 env(safe-area-inset-bottom, 6px);
+  box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
 }
 .bottom-nav-inner {
-  display: flex; justify-content: space-around; align-items: center;
+  display: grid; grid-template-columns: repeat(5, 1fr); align-items: center;
+  max-width: 500px; margin: 0 auto;
 }
 .bottom-nav-item {
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 6px 12px; border: none; background: none;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 8px 4px; border: none; background: none;
   font-size: 10px; font-weight: 600; color: var(--gray-400);
   transition: color 0.2s;
+  text-decoration: none;
 }
 .bottom-nav-item.active { color: var(--teal-700); }
 .bottom-nav-item svg { width: 22px; height: 22px; }
+
+/* Center WhatsApp button — elevated */
+.bottom-nav-item.wa-center {
+  position: relative;
+  color: var(--white);
+}
+.bottom-nav-item.wa-center .wa-bubble {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(37,211,102,0.45);
+  margin-top: -22px;
+  border: 4px solid var(--white);
+}
+.bottom-nav-item.wa-center .wa-bubble svg { width: 24px; height: 24px; color: var(--white); }
+.bottom-nav-item.wa-center span { color: #25d366; font-weight: 700; margin-top: 2px; }
 
 /* ═══════════════════ HERO ═══════════════════ */
 .hero {
@@ -461,135 +707,130 @@ button { font-family: inherit; cursor: pointer; }
   letter-spacing: 0.01em;
 }
 
-/* ═══════════════════ STOCK SECTION ═══════════════════ */
-.section-stock {
-  background: var(--teal-900); padding: clamp(40px, 7vw, 72px) clamp(1rem, 4vw, 2rem);
-  color: var(--white);
+/* ═══════════════════ RECOMMENDED PRODUCTS ═══════════════════ */
+.section-recommended {
+  padding: clamp(32px, 5vw, 48px) clamp(1rem, 4vw, 2rem) clamp(40px, 6vw, 64px);
+  max-width: 1120px;
+  margin: 0 auto;
 }
-.section-stock .section-title { color: var(--white); }
-.section-stock .section-desc { color: rgba(255,255,255,0.5); }
-.stock-inner { max-width: 1120px; margin: 0 auto; }
-.stock-sync-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,0.08);
-  border-radius: 10px; padding: 8px 14px;
-  font-size: 11px; color: rgba(255,255,255,0.65);
-}
-.live-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: #22c55e; display: inline-block;
-  animation: pulse 2s ease-in-out infinite;
-}
-@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.section-recommended .section-header { margin-bottom: 28px; }
+.rec-title { font-weight: 400; }
+.rec-title strong { font-weight: 800; color: var(--teal-900); }
 
-/* stock summary */
-.stock-summary {
+.recommended-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px; margin-bottom: 28px;
+  gap: 16px;
 }
-.stock-stat-card {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.08);
-  border-radius: var(--radius); padding: clamp(14px, 3vw, 22px) clamp(14px, 3vw, 24px);
-}
-.stock-stat-label { font-size: clamp(10px, 1.5vw, 12px); color: rgba(255,255,255,0.45); font-weight: 500; margin-bottom: 4px; }
-.stock-stat-value { font-size: clamp(22px, 4vw, 32px); font-weight: 800; letter-spacing: -0.02em; }
-.stock-stat-unit { font-size: clamp(11px, 1.5vw, 14px); font-weight: 400; color: rgba(255,255,255,0.45); }
 
-/* stock cards with image */
-.stock-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 14px;
+/* Recommended card — reuses .product-card base, extends with CTA */
+.product-card-rec .product-card-img { aspect-ratio: 1 / 1; }
+.product-card-rec .product-card-img img { object-fit: cover; }
+.product-badge-rec {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--gold); color: var(--dark);
+  font-size: 10px; font-weight: 700;
+  padding: 4px 10px; border-radius: 5px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
-.stock-card {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: var(--radius); overflow: hidden;
-  transition: all 0.25s ease;
-  display: flex; flex-direction: column;
+.product-color-badge {
+  position: absolute; bottom: 12px; right: 12px;
+  background: var(--teal-700);
+  color: var(--white);
+  font-size: 11px; font-weight: 700;
+  padding: 5px 11px; border-radius: 6px;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
 }
-.stock-card:hover {
-  background: rgba(255,255,255,0.1);
-  transform: translateY(-2px);
+.product-color-badge span { font-size: 9px; font-weight: 600; opacity: 0.85; display: block; letter-spacing: 0.08em; }
+
+.product-card-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--gray-100);
 }
-.stock-card-image {
-  width: 100%; aspect-ratio: 1 / 1; overflow: hidden;
-  position: relative;
+.btn-order {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--teal-700); color: var(--white);
+  font-size: 13px; font-weight: 700;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  border: none;
 }
-.stock-card-image img {
-  width: 100%; height: 100%; object-fit: cover;
-  opacity: 0.8;
+.btn-order:hover {
+  background: var(--teal-800);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(13,148,136,0.35);
 }
-.stock-card-image .stock-status {
-  position: absolute; top: 10px; right: 10px;
+.btn-order svg { width: 15px; height: 15px; }
+.btn-detail {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  padding: 6px 10px; border-radius: 6px;
+  background: transparent; color: var(--teal-700);
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  text-decoration: none;
 }
-.stock-card-content {
-  padding: 16px 18px 18px;
-  display: flex; flex-direction: column; gap: 12px;
-  flex: 1;
+.btn-detail:hover { color: var(--teal-900); }
+.btn-detail svg { width: 12px; height: 12px; transition: transform 0.2s ease; }
+.btn-detail:hover svg { transform: translateX(3px); }
+
+.recommended-cta-wrap {
+  display: flex; justify-content: center;
+  margin-top: 36px;
 }
-.stock-card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.stock-card-name { font-size: 16px; font-weight: 700; line-height: 1.3; }
-.stock-status {
-  padding: 4px 10px; border-radius: 6px;
-  font-size: 10px; font-weight: 600; letter-spacing: 0.02em;
-  white-space: nowrap;
+.recommended-cta-wrap .btn {
+  padding: 14px 32px;
+  font-size: 14px;
+  letter-spacing: 0.02em;
 }
-.stock-status.high { background: #065f46; color: #6ee7b7; }
-.stock-status.medium { background: #78350f; color: #fde68a; }
-.stock-status.low { background: #7f1d1d; color: #fca5a5; }
-.stock-card-amount { display: flex; align-items: baseline; gap: 6px; }
-.stock-card-number { font-size: clamp(22px, 3.5vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
-.stock-card-unit { font-size: 12px; color: rgba(255,255,255,0.5); font-weight: 500; }
-.stock-card-bar {
-  height: 4px; border-radius: 2px;
-  background: rgba(255,255,255,0.1); overflow: hidden;
+
+@media (max-width: 1024px) {
+  .recommended-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
 }
-.stock-card-bar-fill { height: 100%; border-radius: 2px; transition: width 1.2s ease; }
-.stock-card-bar-fill.high { background: var(--teal-400); }
-.stock-card-bar-fill.medium { background: #fbbf24; }
-.stock-card-bar-fill.low { background: #f87171; }
-.stock-card-variants { display: flex; flex-wrap: wrap; gap: 5px; }
-.stock-variant-tag {
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 5px; padding: 3px 8px;
-  font-size: 10px; font-weight: 500; color: rgba(255,255,255,0.7);
-}
-.stock-footnote {
-  font-size: 11px; color: rgba(255,255,255,0.3);
-  margin-top: 20px; text-align: center;
+@media (max-width: 520px) {
+  .recommended-grid { grid-template-columns: 1fr; gap: 14px; }
+  .product-card-rec .product-card-img { aspect-ratio: 1 / 1; }
+  .product-badge-rec { font-size: 9px; padding: 3px 8px; top: 10px; left: 10px; }
+  .product-color-badge { font-size: 10px; padding: 4px 9px; bottom: 10px; right: 10px; }
+  .btn-order { padding: 11px 14px; font-size: 13px; }
+  .recommended-cta-wrap .btn { padding: 12px 24px; font-size: 13px; width: 100%; max-width: 320px; }
 }
 
 /* ═══════════════════ BEST SELLERS ═══════════════════ */
 .section-best {
-  padding: clamp(40px, 7vw, 72px) clamp(1rem, 4vw, 2rem);
+  padding: clamp(36px, 6vw, 60px) clamp(1rem, 4vw, 2rem);
   max-width: 1120px; margin: 0 auto;
 }
 .best-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
 }
 .best-card {
   background: var(--white);
-  border-radius: 14px; overflow: hidden;
+  border-radius: 10px; overflow: hidden;
   border: 1px solid var(--gray-200);
   transition: all 0.3s ease;
 }
-.best-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.best-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .best-card-img {
   position: relative; aspect-ratio: 1 / 1; overflow: hidden;
   background: var(--teal-900);
 }
-.best-card-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; }
+.best-card-img img { width: 100%; height: 100%; object-fit: cover; opacity: 0.75; }
 .best-rank {
-  position: absolute; top: 12px; left: 12px;
-  width: 32px; height: 32px; border-radius: var(--radius-sm);
+  position: absolute; top: 8px; left: 8px;
+  width: 26px; height: 26px; border-radius: 6px;
   display: flex; align-items: center; justify-content: center;
-  font-weight: 900; font-size: 13px; color: var(--white);
+  font-weight: 900; font-size: 11px; color: var(--white);
 }
 .best-rank.r1 { background: var(--gold); }
 .best-rank.r2 { background: #a8a8a8; }
@@ -597,27 +838,28 @@ button { font-family: inherit; cursor: pointer; }
 .best-rank.r4 { background: var(--teal-700); }
 .best-card-overlay {
   position: absolute; bottom: 0; left: 0; right: 0;
-  padding: 36px 16px 14px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.75));
+  padding: 24px 10px 9px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.78));
 }
-.best-card-overlay h3 { font-size: clamp(14px, 2vw, 17px); font-weight: 700; color: var(--white); line-height: 1.3; }
-.best-card-body { padding: 14px 16px 16px; }
-.best-card-stats { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-.best-sold-label { font-size: 10px; color: var(--gray-400); font-weight: 500; margin-bottom: 2px; }
-.best-sold-value { font-size: clamp(18px, 2.5vw, 22px); font-weight: 800; color: var(--teal-900); letter-spacing: -0.02em; }
-.best-sold-unit { font-size: 11px; font-weight: 500; color: var(--gray-400); }
+.best-card-overlay h3 { font-size: 13px; font-weight: 700; color: var(--white); line-height: 1.25; }
+.best-card-body { padding: 10px 12px 12px; }
+.best-card-stats { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+.best-sold-label { font-size: 9px; color: var(--gray-400); font-weight: 500; margin-bottom: 1px; text-transform: uppercase; letter-spacing: 0.03em; }
+.best-sold-value { font-size: 15px; font-weight: 800; color: var(--teal-900); letter-spacing: -0.02em; }
+.best-sold-unit { font-size: 10px; font-weight: 500; color: var(--gray-400); }
 .best-trend {
   background: var(--teal-50); color: var(--teal-700);
-  font-size: 12px; font-weight: 700;
-  padding: 4px 8px; border-radius: var(--radius-sm);
-  display: flex; align-items: center; gap: 3px;
+  font-size: 10px; font-weight: 700;
+  padding: 3px 6px; border-radius: 5px;
+  display: flex; align-items: center; gap: 2px;
 }
-.best-jenis-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.best-jenis-label { font-size: 11px; color: var(--gray-400); }
+.best-trend svg { width: 10px; height: 10px; }
+.best-jenis-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.best-jenis-label { font-size: 10px; color: var(--gray-400); }
 .best-jenis-tag {
   background: var(--teal-700); color: var(--white);
-  font-size: 11px; font-weight: 600;
-  padding: 3px 10px; border-radius: 5px;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
 }
 
 /* =======================
@@ -668,14 +910,12 @@ button { font-family: inherit; cursor: pointer; }
 
 }
 .partners-section{
-
+    position: relative;
     padding:55px 0;
-
-    background:#fff;
-
+    background: transparent;
     overflow:hidden;
-
 }
+.partners-section > * { position: relative; z-index: 1; }
 
 .section-header.center{
 
@@ -790,36 +1030,10 @@ button { font-family: inherit; cursor: pointer; }
 .testimonial-section{
     position:relative;
     overflow:hidden;
-    padding:clamp(64px, 9vw, 110px) 0;
-    background:
-        radial-gradient(900px 500px at 90% -10%, rgba(200,169,110,.14), transparent 60%),
-        radial-gradient(700px 400px at -10% 110%, rgba(45,212,191,.12), transparent 60%),
-        linear-gradient(160deg, #062a2a 0%, #0c4a4a 55%, #0f5e5e 100%);
+    padding:clamp(56px, 8vw, 96px) 0;
+    background: linear-gradient(160deg, #04211f 0%, #0b4a48 52%, #0f6f66 100%);
     color:#fff;
     isolation:isolate;
-}
-/* Subtle grain/dots overlay */
-.testimonial-section::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
-    background-size:22px 22px;
-    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
-    -webkit-mask-image: linear-gradient(180deg, transparent, #000 25%, #000 75%, transparent);
-    pointer-events:none;
-    z-index:0;
-}
-/* Single gold accent glow */
-.testimonial-section::after{
-    content:"";
-    position:absolute;
-    width:420px; height:420px;
-    top:20%; right:-120px;
-    background:radial-gradient(circle, rgba(200,169,110,.22), transparent 70%);
-    filter:blur(60px);
-    pointer-events:none;
-    z-index:0;
 }
 .testimonial-section .container{ position:relative; z-index:1; }
 
@@ -832,7 +1046,6 @@ button { font-family: inherit; cursor: pointer; }
 .testimonial-header .section-eyebrow{
     display:inline-flex;
     align-items:center;
-    gap:10px;
     color:#C8A96E;
     font-size:12px;
     font-weight:700;
@@ -843,33 +1056,20 @@ button { font-family: inherit; cursor: pointer; }
     border:1px solid rgba(200,169,110,.3);
     border-radius:99px;
 }
-.testimonial-header .section-eyebrow::before,
-.testimonial-header .section-eyebrow::after{
-    content:"";
-    width:5px; height:5px;
-    background:#C8A96E;
-    border-radius:50%;
-}
 .testimonial-header h2{
-    margin-top:18px;
-    font-size:clamp(26px, 4vw, 40px);
+    margin-top:16px;
+    font-size:clamp(24px, 3.5vw, 36px);
     font-weight:800;
     color:#fff;
     letter-spacing:-.02em;
     line-height:1.2;
 }
-.testimonial-header h2 span{
-    background:linear-gradient(90deg, #5eead4, #C8A96E);
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
-}
 .testimonial-header p{
-    margin:16px auto 0;
-    max-width:580px;
-    color:rgba(255,255,255,.7);
-    line-height:1.7;
-    font-size:clamp(14px, 1.5vw, 16px);
+    margin:14px auto 0;
+    max-width:520px;
+    color:rgba(255,255,255,.65);
+    line-height:1.6;
+    font-size:clamp(13px, 1.4vw, 15px);
 }
 
 /* ── Layout ── */
@@ -919,37 +1119,8 @@ button { font-family: inherit; cursor: pointer; }
     transition:opacity .3s ease;
 }
 
-/* Small gold badge on video */
-.tst-video-badge{
-    position:absolute;
-    top:14px; left:14px;
-    z-index:5;
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:5px 10px;
-    background:rgba(200,169,110,.95);
-    color:#0c4a4a;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:1.5px;
-    text-transform:uppercase;
-    border-radius:6px;
-    box-shadow:0 4px 12px rgba(0,0,0,.3);
-    pointer-events:none;
-}
-.tst-video-badge svg{ width:10px; height:10px; }
-
 /* ── Info panel (current testimonial) ── */
 .tst-info{ color:#fff; min-width:0; }
-.tst-info-quote{
-    color:rgba(200,169,110,.9);
-    font-size:44px;
-    line-height:.6;
-    font-family:Georgia, serif;
-    margin-bottom:8px;
-    height:22px;
-}
 .tst-info-current h3{
     font-size:clamp(20px, 2.4vw, 26px);
     font-weight:700;
@@ -959,31 +1130,7 @@ button { font-family: inherit; cursor: pointer; }
 .tst-info-current .role{
     color:rgba(255,255,255,.6);
     font-size:14px;
-    margin-bottom:14px;
-}
-.tst-info-stars{
-    color:#C8A96E;
-    font-size:13px;
-    letter-spacing:3px;
-    line-height:1;
-}
-
-.tst-info-divider{
-    margin:22px 0 18px;
-    display:flex;
-    align-items:center;
-    gap:12px;
-    font-size:10px;
-    font-weight:700;
-    letter-spacing:2.5px;
-    text-transform:uppercase;
-    color:rgba(200,169,110,.85);
-}
-.tst-info-divider::after{
-    content:"";
-    flex:1;
-    height:1px;
-    background:linear-gradient(90deg, rgba(200,169,110,.35), transparent);
+    margin-bottom:20px;
 }
 
 /* ── Chips selector (compact, 2-col grid) ── */
@@ -1059,43 +1206,272 @@ button { font-family: inherit; cursor: pointer; }
     .tst-video-wrap{ justify-content: center; }
     .tst-video{ max-width: 100%; }
 
-    /* Hide info panel elements on mobile — chip aktif sudah menunjukkan siapa yang dipilih */
-    .tst-info-current,
-    .tst-info-quote,
-    .tst-info-divider { display: none; }
+    /* On mobile the active chip already indicates the current pick */
+    .tst-info-current { display: none; }
 
     .tst-info{ text-align: left; min-width: 0; }
 
-    /* Chip list menjadi 1 kolom vertikal di samping video */
+    /* Chip list becomes 1 column beside the video */
     .tst-selector{
         grid-template-columns: 1fr;
         gap: 8px;
     }
 }
-@media (max-width: 520px){
-    .testimonial-wrapper{ gap: 12px; padding: 0 12px; }
-    .tst-video-badge{
-        top: 8px; left: 8px;
-        padding: 4px 8px;
-        font-size: 9px;
-        letter-spacing: 1px;
-        gap: 4px;
+@media (max-width: 768px){
+    .testimonial-section { padding: 40px 0; }
+    .testimonial-header { margin-bottom: 24px; padding: 0 16px; }
+    .testimonial-header h2 { font-size: 22px; margin-top: 12px; }
+    .testimonial-header p { font-size: 13px; margin-top: 10px; }
+    .testimonial-header .section-eyebrow { font-size: 10px; letter-spacing: 2px; padding: 6px 12px; }
+}
+@media (max-width: 640px){
+    .testimonial-wrapper{
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 14px;
+        padding: 0 16px;
     }
-    .tst-video-badge svg{ width: 9px; height: 9px; }
+    /* Show name/role back — but keep it compact */
+    .tst-info-current { display: block; margin-bottom: 6px; text-align: center; }
+    .tst-info-current h3 { font-size: 16px; margin-bottom: 2px; }
+    .tst-info-current .role { font-size: 12px; margin-bottom: 0; }
 
-    .tst-selector{ gap: 6px; }
-    .tst-chip{
-        padding: 8px 9px;
+    /* Compact video: cap the tall IG aspect at manageable size */
+    .tst-video-wrap { max-width: 220px; margin: 0 auto; }
+    .tst-video { max-width: 220px; border-radius: 14px; }
+    .tst-video[data-type="ig"] { aspect-ratio: 9 / 14; }
+    .tst-video[data-type="gdrive"] { aspect-ratio: 9 / 14; }
+    .tst-video iframe { pointer-events: auto; }
+
+    /* Chips: 2 columns compact grid */
+    .tst-selector{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .tst-chip {
+        padding: 7px 9px;
         gap: 7px;
         border-radius: 10px;
     }
-    .tst-chip-avatar{ width: 28px; height: 28px; font-size: 9px; }
-    .tst-chip-name{ font-size: 11px; }
+    .tst-chip-avatar { width: 26px; height: 26px; font-size: 9px; border-width: 1px; }
+    .tst-chip-name { font-size: 11px; }
+}
+@media (max-width: 520px){
+    .testimonial-wrapper{ gap: 12px; padding: 0 12px; }
+    .tst-video-wrap { max-width: 200px; }
+    .tst-video { max-width: 200px; }
+    .tst-selector{ gap: 6px; }
+    .tst-chip{
+        padding: 6px 8px;
+        gap: 6px;
+        border-radius: 9px;
+    }
+    .tst-chip-avatar{ width: 24px; height: 24px; font-size: 8px; }
+    .tst-chip-name{ font-size: 10px; }
 }
 @media (max-width: 360px){
-    .tst-chip{ padding: 7px 8px; gap: 6px; }
-    .tst-chip-avatar{ width: 26px; height: 26px; }
+    .tst-selector{ grid-template-columns: repeat(2, 1fr); }
+    .tst-chip{ padding: 5px 7px; gap: 5px; }
+    .tst-chip-avatar{ width: 22px; height: 22px; }
     .tst-chip-name{ font-size: 10px; }
+}
+
+/* ═══════════════════ E-CATALOGUE DOWNLOAD ═══════════════════ */
+.section-catalog {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #2a2010 0%, #4a3618 46%, #6b4f24 100%);
+  padding: clamp(48px, 7vw, 84px) clamp(1rem, 4vw, 2rem);
+  margin: clamp(32px, 5vw, 48px) 0 0;
+  isolation: isolate;
+}
+/* Giant blurred echo of the catalog cover as an atmospheric backdrop */
+.catalog-bg-echo {
+  position: absolute;
+  top: 50%; right: -6%;
+  transform: translateY(-50%) rotate(-8deg);
+  width: min(560px, 60%);
+  aspect-ratio: 210 / 297;
+  object-fit: cover;
+  filter: blur(46px) saturate(1.1);
+  opacity: 0.28;
+  border-radius: 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+/* Gold glow accent on top of the echo */
+.section-catalog::before {
+  content: '';
+  position: absolute;
+  top: -25%; right: -8%;
+  width: 55%; height: 150%;
+  background: radial-gradient(circle at center, rgba(200,169,110,0.18), transparent 62%);
+  pointer-events: none;
+  z-index: 1;
+}
+/* Warm wash so the echo blends into the bronze-gold palette,
+   with a faint teal accent in one corner to tie the brand colors together */
+.section-catalog::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(30,20,8,0.55) 0%, rgba(74,54,24,0.15) 50%, rgba(18,52,50,0.35) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+.section-catalog-inner {
+  max-width: 1120px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.catalog-content { color: var(--white); }
+.catalog-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #e8cf9a;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.catalog-eyebrow svg { width: 14px; height: 14px; }
+.catalog-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800; line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  color: var(--white);
+}
+.catalog-desc {
+  font-size: clamp(14px, 1.6vw, 15px);
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+  max-width: 460px;
+  margin-bottom: 28px;
+}
+.catalog-actions {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.btn-catalog {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 13px 24px; border-radius: 999px;
+  font-weight: 700; font-size: 14px;
+  transition: all 0.25s ease;
+  border: none;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-catalog svg { width: 17px; height: 17px; flex-shrink: 0; }
+.btn-catalog-primary {
+  background: var(--gold);
+  color: var(--teal-900);
+  box-shadow: 0 6px 20px rgba(200,169,110,0.32);
+}
+.btn-catalog-primary:hover {
+  background: #d4b678;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(200,169,110,0.42);
+}
+.btn-catalog-secondary {
+  background: var(--white);
+  color: var(--teal-900);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+.btn-catalog-secondary:hover {
+  background: var(--teal-100);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+}
+
+/* Catalog visual — sharp cover floating over a soft glow */
+.catalog-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+}
+/* Soft glow pooled beneath the cover */
+.catalog-visual::before {
+  content: '';
+  position: absolute;
+  width: 70%; height: 70%;
+  left: 50%; top: 55%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(94,234,212,0.25), rgba(200,169,110,0.12) 45%, transparent 70%);
+  filter: blur(30px);
+  z-index: 0;
+}
+.catalog-cover {
+  position: relative;
+  z-index: 2;
+  width: min(260px, 70%);
+  aspect-ratio: 210 / 297;
+  border-radius: 12px;
+  overflow: hidden;
+  transform: rotate(-5deg);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5),
+              0 12px 24px rgba(0,0,0,0.35),
+              0 0 0 1px rgba(255,255,255,0.06);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.catalog-cover:hover {
+  transform: rotate(-2deg) translateY(-6px);
+  box-shadow: 0 40px 72px rgba(0,0,0,0.55),
+              0 16px 30px rgba(0,0,0,0.4),
+              0 0 0 1px rgba(255,255,255,0.1);
+}
+.catalog-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Small OEKO-TEX trust chip floating on the cover corner */
+.catalog-cover-chip {
+  position: absolute;
+  bottom: 10%; right: -8%;
+  z-index: 3;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px;
+  background: var(--white);
+  color: var(--dark);
+  border-radius: 999px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.3);
+  transform: rotate(3deg);
+}
+.catalog-cover-chip::before {
+  content: '';
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal-600);
+}
+
+@media (max-width: 900px) {
+  .section-catalog-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+  .catalog-desc { margin-left: auto; margin-right: auto; }
+  .catalog-actions { justify-content: center; }
+  .catalog-visual { min-height: 300px; order: -1; }
+  .catalog-cover { width: min(220px, 55%); }
+  .catalog-bg-echo {
+    top: 24%; right: 50%;
+    transform: translate(50%, -50%) rotate(-8deg);
+    width: min(360px, 78%);
+    opacity: 0.20;
+  }
+}
+@media (max-width: 520px) {
+  .catalog-cover { width: min(190px, 58%); }
+  .catalog-cover-chip { font-size: 9px; padding: 6px 11px; right: -4%; }
+  .catalog-actions { flex-direction: column; width: 100%; align-items: stretch; }
+  .btn-catalog { justify-content: center; padding: 14px 20px; }
 }
 
 /* ═══════════════════ ARTIKEL / BLOG SECTION ═══════════════════ */
@@ -1210,6 +1586,143 @@ button { font-family: inherit; cursor: pointer; }
 .btn-artikel-all svg { width: 14px; height: 14px; transition: transform 0.25s; }
 .btn-artikel-all:hover svg { transform: translateX(3px); }
 
+/* ═══════════════════ OUTLET LOCATIONS ═══════════════════ */
+.section-outlet {
+  padding: clamp(40px, 6vw, 64px) clamp(1rem, 4vw, 2rem);
+  max-width: 1120px; margin: 0 auto;
+}
+.outlet-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.outlet-card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+.outlet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15,118,110,0.15);
+  border-color: var(--teal-300);
+}
+.outlet-card-img {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--teal-900);
+}
+.outlet-card-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.outlet-card:hover .outlet-card-img img { transform: scale(1.06); }
+.outlet-card-img::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(12,74,74,0.45) 100%);
+  pointer-events: none;
+}
+.outlet-city-badge {
+  position: absolute; top: 12px; left: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--teal-800);
+  font-size: 10px; font-weight: 700;
+  padding: 5px 10px; border-radius: 999px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.outlet-city-badge svg { width: 12px; height: 12px; }
+.outlet-card-body {
+  padding: 16px 16px 18px;
+  display: flex; flex-direction: column;
+  flex: 1; gap: 12px;
+}
+.outlet-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--teal-900);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.outlet-city-line {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 500;
+  color: var(--gray-500);
+  margin-top: -6px;
+}
+.outlet-city-line svg { width: 13px; height: 13px; color: var(--teal-600); flex-shrink: 0; }
+.btn-outlet-maps {
+  margin-top: auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 11px 16px; border-radius: 10px;
+  background: var(--teal-700); color: var(--white);
+  font-size: 13px; font-weight: 700;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  border: none;
+}
+.btn-outlet-maps:hover {
+  background: var(--teal-800);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(13,148,136,0.35);
+}
+.btn-outlet-maps svg {
+  width: 15px; height: 15px;
+  transition: transform 0.25s;
+}
+.btn-outlet-maps:hover svg { transform: translateX(2px); }
+
+@media (max-width: 1024px) {
+  .outlet-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+}
+@media (max-width: 768px) {
+  .section-outlet { padding: 24px 12px 32px; }
+  /* Horizontal-scroll carousel on mobile (matches best/recommended pattern) */
+  .outlet-grid {
+    display: flex;
+    grid-template-columns: unset;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 12px 12px;
+    margin: 0 -12px;
+  }
+  .outlet-grid::-webkit-scrollbar { display: none; }
+  .outlet-card {
+    flex: 0 0 68%;
+    scroll-snap-align: start;
+    min-width: 0;
+    border-radius: 14px;
+  }
+  .outlet-card-img { aspect-ratio: 4 / 3; }
+  .outlet-card-body { padding: 12px 14px 14px; gap: 10px; }
+  .outlet-name { font-size: 14px; }
+  .outlet-city-line { font-size: 11px; }
+  .btn-outlet-maps { padding: 10px 14px; font-size: 12px; }
+  .outlet-city-badge { font-size: 9px; padding: 4px 9px; top: 10px; left: 10px; }
+  .outlet-city-badge svg { width: 11px; height: 11px; }
+}
+@media (max-width: 480px) {
+  .outlet-card { flex: 0 0 76%; }
+}
+@media (max-width: 360px) {
+  .outlet-card { flex: 0 0 82%; }
+}
+
 /* ═══════════════════ CTA ═══════════════════ */
 .section-cta {
   padding: clamp(40px, 6vw, 64px) clamp(1rem, 4vw, 2rem);
@@ -1236,12 +1749,445 @@ button { font-family: inherit; cursor: pointer; }
 }
 .cta-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
+/* ═══════════════════ KENAPA FABRIKU (WHY US) ═══════════════════ */
+.section-why {
+  padding: clamp(40px, 6vw, 72px) clamp(1rem, 4vw, 2rem);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-why .section-header { text-align: center; justify-content: center; }
+.section-why .section-header > div { max-width: 640px; }
+.section-why .section-desc { max-width: 560px; margin-left: auto; margin-right: auto; }
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 12px;
+}
+.why-card {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(15,118,110,0.08);
+  border-radius: 16px;
+  padding: 24px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal-600), var(--teal-400));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(15,118,110,0.12);
+  border-color: var(--teal-300);
+  background: var(--white);
+}
+.why-card:hover::before { transform: scaleX(1); }
+.why-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--teal-50), var(--teal-100));
+  color: var(--teal-700);
+  border: 1px solid rgba(15,118,110,0.15);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+.why-icon svg {
+  width: 24px;
+  height: 24px;
+}
+.why-card:hover .why-icon {
+  background: linear-gradient(135deg, var(--teal-600), var(--teal-700));
+  color: var(--white);
+  border-color: var(--teal-600);
+  transform: scale(1.08) rotate(-4deg);
+}
+.why-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--teal-900);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.why-card p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gray-600);
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+@media (max-width: 768px) {
+  .section-why { padding: 28px 12px 36px; }
+  .why-grid { gap: 10px; grid-template-columns: repeat(2, 1fr); }
+  .why-card { padding: 18px 14px 16px; gap: 10px; border-radius: 14px; }
+  .why-icon { width: 40px; height: 40px; border-radius: 12px; }
+  .why-icon svg { width: 20px; height: 20px; }
+  .why-card h3 { font-size: 13px; line-height: 1.25; }
+  .why-card p { font-size: 11.5px; line-height: 1.5; }
+}
+@media (max-width: 360px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why-card { padding: 16px 14px; }
+}
+
 /* ═══════════════════ FOOTER ═══════════════════ */
 .footer {
-  border-top: 1px solid var(--gray-200);
-  padding: 24px clamp(1rem, 4vw, 2rem); text-align: center;
+  background: #0c1f24;
+  color: rgba(255,255,255,0.72);
+  padding: clamp(48px, 6vw, 72px) 0 0;
+  margin-top: clamp(32px, 5vw, 48px);
+  position: relative;
+  z-index: 2;
+  font-size: 14px;
 }
-.footer p { font-size: 12px; color: var(--gray-400); }
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 2.4fr auto;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand-col {
+  max-width: 380px;
+}
+.footer-logo {
+  height: 48px;
+  width: auto;
+  display: block;
+  margin-bottom: 18px;
+  filter: brightness(0) invert(1);
+  opacity: 0.95;
+}
+.footer-desc {
+  color: rgba(255,255,255,0.72);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+.footer-desc-social-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.footer-social-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.8);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+.footer-social-btn:hover {
+  background: var(--teal-600);
+  color: var(--white);
+  border-color: var(--teal-500);
+  transform: translateY(-2px);
+}
+.footer-social-btn svg { width: 16px; height: 16px; }
+
+/* Columns */
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  padding: 40px 0;
+}
+.footer-col h4 {
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.footer-col h4::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--teal-500);
+  margin-top: 8px;
+  margin-bottom: 14px;
+  border-radius: 2px;
+}
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+.footer-links a:hover {
+  color: var(--teal-300);
+  transform: translateX(3px);
+}
+
+/* Address column */
+.footer-addresses {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-address-group h5 {
+  color: var(--white);
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.footer-address-group a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  padding: 3px 0;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.footer-address-group a:hover {
+  color: var(--teal-300);
+  transform: translateX(2px);
+}
+.footer-address-group a svg {
+  width: 13px; height: 13px;
+  color: var(--teal-500);
+  flex-shrink: 0;
+}
+
+/* Contact column */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  font-size: 13.5px;
+  transition: color 0.2s;
+}
+.footer-contact-item:hover { color: var(--teal-300); }
+.footer-contact-icon {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal-400);
+  flex-shrink: 0;
+}
+.footer-contact-icon svg { width: 14px; height: 14px; }
+.footer-contact-socials {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  padding: 20px 0 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  text-align: center;
+}
+.footer-bottom p {
+  color: rgba(255,255,255,0.55);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.footer-bottom p .brand-highlight {
+  color: var(--teal-400);
+  font-weight: 600;
+}
+.footer-bottom-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.footer-bottom-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-bottom-links a:hover { color: var(--teal-300); }
+.footer-bottom-links .sep { color: rgba(255,255,255,0.3); }
+
+/* Responsive footer */
+@media (max-width: 992px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .footer-brand-col { max-width: 100%; }
+  .footer-cols { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+}
+@media (max-width: 768px) {
+  .footer { padding-top: 40px; margin-top: 24px; }
+  .footer-top { padding-bottom: 24px; }
+  .footer-logo { height: 42px; margin-bottom: 14px; }
+  .footer-desc { font-size: 13px; }
+  .footer-social-btn { width: 36px; height: 36px; }
+  .footer-cols { padding: 28px 0; gap: 26px 20px; }
+  .footer-col h4 { font-size: 14px; }
+  .footer-col h4::after { margin-bottom: 10px; }
+  .footer-links { gap: 8px; }
+  .footer-links a { font-size: 13px; }
+  .footer-address-group a { font-size: 12.5px; }
+  .footer-contact-item { font-size: 13px; }
+  .footer-bottom { padding: 16px 0 22px; }
+  .footer-bottom p { font-size: 12px; }
+  .footer-bottom-links { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .footer-cols { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .footer-col h4 { font-size: 13.5px; }
+  .footer-links a { font-size: 12.5px; }
+}
+@media (max-width: 380px) {
+  .footer-cols { grid-template-columns: 1fr; }
+}
+/* Adjust bottom padding when mobile bottom nav is visible */
+@media (max-width: 768px) {
+  body { padding-bottom: 72px; }
+  .footer { padding-bottom: 0; }
+}
+
+/* ═══════════════════ SECTION AMBIENT (per-section soft blobs) ═══════════════════ */
+.section-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.section-ambient::before,
+.section-ambient::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+}
+.section-ambient.teal::before {
+  top: -80px; left: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(20,184,166,0.18), transparent 70%);
+}
+.section-ambient.teal::after {
+  bottom: -80px; right: -80px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(15,118,110,0.12), transparent 70%);
+}
+.section-ambient.gold::before {
+  top: -60px; right: 10%;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(200,169,110,0.18), transparent 70%);
+}
+.section-ambient.gold::after {
+  bottom: -60px; left: 5%;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(200,169,110,0.14), transparent 70%);
+}
+.section-ambient.mixed::before {
+  top: 20%; left: -100px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(94,234,212,0.14), transparent 70%);
+}
+.section-ambient.mixed::after {
+  bottom: 10%; right: -80px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(200,169,110,0.14), transparent 70%);
+}
+
+/* Small dot cluster & ring accents (SVG) */
+.deco-dots, .deco-ring {
+  position: absolute;
+  z-index: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.deco-dots { width: 90px; height: 90px; }
+.deco-ring { width: 110px; height: 110px; }
+@media (max-width: 768px) {
+  .deco-dots, .deco-ring { display: none; }
+}
+
+/* Section content should sit above ambient/deco */
+.section-new, .section-recommended, .section-best, .section-artikel,
+.promo-section, .partners-section, .section-catalog, .testimonial-section, .section-cta,
+.section-outlet, .section-why {
+  position: relative;
+}
+.section-new > .section-header,
+.section-new > .recommended-grid,
+.section-recommended > .section-header,
+.section-recommended > .recommended-grid,
+.section-recommended > .recommended-cta-wrap,
+.section-best > *,
+.section-artikel > *,
+.promo-section > * { position: relative; z-index: 1; }
+
+/* Nicer hero bottom transition (subtle curved edge into next section) */
+.hero { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.hero-bottom-curve {
+  position: absolute;
+  bottom: -1px; left: 0; right: 0;
+  z-index: 3;
+  line-height: 0;
+  pointer-events: none;
+}
+.hero-bottom-curve svg { display: block; width: 100%; height: 40px; }
+@media (max-width: 768px) {
+  .hero-bottom-curve svg { height: 28px; }
+}
 
 /* ═══════════════════ ANIMATIONS ═══════════════════ */
 @keyframes fadeUp {
@@ -1267,58 +2213,144 @@ button { font-family: inherit; cursor: pointer; }
       rgba(12, 74, 74, 0.2) 100%
     );
   }
-  .best-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-  .stock-grid { grid-template-columns: repeat(2, 1fr); }
+  .best-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .artikel-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
 }
 
 /* ═══════════════════ RESPONSIVE — MOBILE ═══════════════════ */
 @media (max-width: 768px) {
   .nav-links { display: none; }
+  .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
   .bottom-nav { display: block; }
-  body { padding-bottom: 64px; }
+  body { padding-bottom: 72px; }
+  .navbar { height: 60px; gap: 8px; padding: 0 14px; }
+  .nav-logo-img { height: 36px; }
+  .mobile-menu { top: 60px; }
+  .mobile-menu-backdrop { top: 60px; }
 
-  .carousel-slide { min-width: 50%; }
+  /* Tighter section paddings on mobile — every section */
+  .section-new,
+  .section-recommended,
+  .section-best,
+  .section-artikel { padding: 24px 12px 32px; }
+  .promo-section { padding: 24px 12px; }
+  .section-catalog { padding: 40px 14px; }
+  .section-cta { padding: 28px 14px; }
 
-  .stock-summary { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .stock-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .stock-card-image { aspect-ratio: 1 / 1; }
-  .stock-card-content { padding: 12px 14px 14px; gap: 10px; }
-  .stock-card-name { font-size: 14px; }
-  .stock-card-number { font-size: 20px; }
+  /* Section headers compact */
+  .section-header { margin-bottom: 16px; gap: 8px; }
+  .section-title { font-size: 20px !important; line-height: 1.2; }
+  .section-eyebrow { font-size: 10px; margin-bottom: 4px; }
+  .section-desc { font-size: 12px; margin-top: 4px; line-height: 1.5; }
 
-  .best-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  /* New Products carousel — 2 slides visible */
+  .carousel-slide { min-width: 50%; padding: 0 5px; }
+
+  /* Best Sellers — horizontal scroll carousel on mobile */
+  .best-grid {
+    display: flex;
+    grid-template-columns: unset;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 12px;
+    margin: 0 -12px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .best-grid::-webkit-scrollbar { display: none; }
+  .best-card {
+    flex: 0 0 46%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
   .best-card-img { aspect-ratio: 1 / 1; }
-  .best-card-body { padding: 12px 12px 14px; }
-  .best-sold-value { font-size: 17px; }
+  .best-card-body { padding: 8px 10px 10px; }
+  .best-sold-value { font-size: 14px; }
+  .best-sold-label { font-size: 8px; }
+  .best-card-overlay { padding: 20px 8px 8px; }
+  .best-card-overlay h3 { font-size: 12px; }
+  .best-rank { width: 22px; height: 22px; font-size: 10px; top: 6px; left: 6px; }
+  .best-trend { font-size: 9px; padding: 2px 5px; }
+  .best-jenis-label { font-size: 9px; }
+  .best-jenis-tag { font-size: 9px; padding: 1px 6px; }
 
+  /* Recommended Products — horizontal scroll carousel on mobile */
+  .recommended-grid {
+    display: flex;
+    grid-template-columns: unset;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 12px;
+    margin: 0 -12px;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .recommended-grid::-webkit-scrollbar { display: none; }
+  .product-card-rec {
+    flex: 0 0 72%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .product-card-rec .product-card-img { aspect-ratio: 4 / 3; }
+  .product-card-rec .product-card-body { padding: 10px 12px 12px; }
+  .product-card-rec .product-card-body h3 { font-size: 14px; margin-bottom: 6px; }
+  .product-badge-rec { font-size: 9px; padding: 3px 8px; top: 10px; left: 10px; }
+  .product-color-badge { font-size: 10px; padding: 4px 8px; bottom: 10px; right: 10px; }
+  .product-color-badge span { font-size: 8px; }
+  .btn-order { padding: 9px 12px; font-size: 12px; }
+  .btn-detail { padding: 5px 8px; font-size: 10px; }
+  .recommended-cta-wrap { margin-top: 20px; }
+  .recommended-cta-wrap .btn { padding: 11px 22px; font-size: 12px; }
+
+  /* Small "swipe" hint on grid */
+  .recommended-grid::after,
+  .best-grid::after {
+    content: '';
+    flex: 0 0 4px;
+  }
+
+  /* New Products card body compact */
   .section-header { flex-direction: column; align-items: flex-start; }
-  .carousel-controls { align-self: flex-end; margin-top: -40px; }
+  .carousel-controls { align-self: flex-end; margin-top: -32px; }
 
-  .artikel-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-  .artikel-card-body { padding: 12px 12px 14px; gap: 6px; }
-  .artikel-card-body h3 { font-size: 13px; -webkit-line-clamp: 3; }
-  .artikel-date { font-size: 10px; }
-  .artikel-category { font-size: 9px; padding: 3px 7px; top: 8px; left: 8px; }
-  .artikel-cta { font-size: 11px; }
+  /* Artikel */
+  .artikel-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .artikel-card-img { aspect-ratio: 16 / 10; }
+  .artikel-card-body { padding: 10px 10px 12px; gap: 5px; }
+  .artikel-card-body h3 { font-size: 12px; -webkit-line-clamp: 3; line-height: 1.3; }
+  .artikel-date { font-size: 9px; }
+  .artikel-category { font-size: 9px; padding: 3px 6px; top: 6px; left: 6px; }
+  .artikel-cta { font-size: 10px; }
+  .artikel-footer-cta { margin-top: 18px; }
+  .btn-artikel-all { padding: 10px 18px; font-size: 12px; }
+
+  /* Ambient blobs — smaller on mobile so they don't dominate */
+  .section-ambient::before,
+  .section-ambient::after { filter: blur(40px); }
+  .section-ambient.teal::before,
+  .section-ambient.teal::after,
+  .section-ambient.gold::before,
+  .section-ambient.gold::after,
+  .section-ambient.mixed::before,
+  .section-ambient.mixed::after { width: 180px; height: 180px; }
+
+  /* Reduce fixed body blobs on mobile */
+  body::before, body::after { filter: blur(50px); }
 }
 
 @media (max-width: 480px) {
+  /* New Products (carousel) — even tighter */
   .carousel-slide { min-width: 50%; padding: 0 4px; }
-
-  .stock-summary { grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .stock-stat-card { padding: 10px 12px; }
-  .stock-stat-value { font-size: 20px; }
-  .stock-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .stock-card-image { aspect-ratio: 1 / 1; }
-  .stock-card-content { padding: 10px 12px 12px; gap: 8px; }
-  .stock-card-name { font-size: 13px; }
-  .stock-card-number { font-size: 18px; }
-  .stock-variant-tag { font-size: 9px; padding: 2px 6px; }
-
-  /* Product card (new products carousel) mobile adjustments */
-  .product-card-img { aspect-ratio: 4 / 3; }
+  .product-card-img { aspect-ratio: 1 / 1; }
   .product-card-body { padding: 8px 10px 10px; }
   .product-card-body h3 { font-size: 12px; margin-bottom: 5px; }
   .product-jenis { font-size: 9px; padding: 2px 6px; }
@@ -1329,66 +2361,179 @@ button { font-family: inherit; cursor: pointer; }
   .product-price-label { font-size: 7px; }
   .product-price-value { font-size: 11px; }
 
-  .best-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  /* Best sellers cards a touch wider (2.3 visible) */
+  .best-card { flex: 0 0 48%; }
   .best-card-img { aspect-ratio: 1 / 1; }
-  .best-card-overlay { padding: 28px 10px 10px; }
-  .best-card-overlay h3 { font-size: 13px; }
-  .best-card-body { padding: 10px 10px 12px; }
-  .best-sold-value { font-size: 16px; }
-  .best-trend { font-size: 11px; padding: 3px 6px; }
+  .best-card-overlay { padding: 20px 8px 8px; }
 
-  .hero { min-height: 400px; }
-  .hero-content { padding: 40px 1.25rem; }
-  .hero h1 { font-size: 24px; max-width: 100%; }
-  .hero p { font-size: 13px; max-width: 100%; }
-  .hero-actions { flex-direction: column; align-items: stretch; }
+  /* Recommended cards slightly larger portion */
+  .product-card-rec { flex: 0 0 78%; }
+  .product-card-rec .product-card-img { aspect-ratio: 4 / 3; }
+
+  /* Hero more compact */
+  .hero { min-height: 360px; }
+  .hero-content { padding: 32px 1rem; }
+  .hero h1 { font-size: 22px; max-width: 100%; margin-bottom: 12px; }
+  .hero p { font-size: 12px; max-width: 100%; margin-bottom: 20px; }
+  .hero-badge { font-size: 10px; padding: 5px 14px; margin-bottom: 14px; }
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 8px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
-  .hero-nav { width: 36px; height: 36px; }
+  .hero-nav { width: 32px; height: 32px; }
   .hero-nav.prev { left: 8px; }
   .hero-nav.next { right: 8px; }
-  .hero-indicators { bottom: 16px; }
-  .hero-dot { width: 24px; height: 3px; }
+  .hero-indicators { bottom: 14px; }
+  .hero-dot { width: 20px; height: 3px; }
   .btn { width: 100%; justify-content: center; }
 
-  .cta-actions { flex-direction: column; align-items: center; }
+  .cta-box { padding: 28px 20px; }
+  .cta-content h2 { font-size: 20px; margin-bottom: 8px; }
+  .cta-content p { font-size: 12px; margin-bottom: 18px; }
+  .cta-actions { flex-direction: column; align-items: center; gap: 8px; }
   .cta-actions .btn { width: 100%; justify-content: center; }
 
-  .footer { padding-bottom: 80px; }
+  .footer { padding-bottom: 80px; padding-top: 18px; }
+  .footer p { font-size: 11px; }
+
+  /* Section titles a bit smaller */
+  .section-title { font-size: 18px !important; }
+  .section-desc { font-size: 11px; }
+
+  /* Partners tighter */
+  .partners-section { padding: 32px 0; }
+  .partners-header { margin-bottom: 20px; padding: 0 14px; }
+  .partners-header h2 { font-size: 26px; }
+  .partners-header p { font-size: 13px; }
+
+  /* Promo image cards smaller */
+  .promo-item { padding: 6px; }
+  .promo-dots { margin-top: 12px; }
+  .promo-dots span { width: 8px; height: 8px; }
+
+  /* Catalog compact */
+  .catalog-title { font-size: 22px !important; }
+  .catalog-desc { font-size: 13px; margin-bottom: 20px; }
+  .btn-catalog { padding: 11px 18px; font-size: 13px; }
 }
 
 @media (max-width: 360px) {
-  .stock-grid { grid-template-columns: 1fr; }
-  .best-grid { grid-template-columns: 1fr; }
-  .artikel-grid { grid-template-columns: 1fr; }
+  .best-card { flex: 0 0 54%; }
+  .product-card-rec { flex: 0 0 82%; }
+  .artikel-grid { grid-template-columns: 1fr; gap: 10px; }
   .artikel-card-img { aspect-ratio: 16 / 9; }
-  .artikel-card-body h3 { font-size: 15px; }
+  .artikel-card-body h3 { font-size: 14px; }
 }
 </style>
 </head>
 <body>
+<a id="top"></a>
 
 <!-- ═══════════════════ NAVBAR ═══════════════════ -->
 <nav class="navbar">
-  <div class="nav-brand">
-    <div class="nav-logo">F</div>
-    <span class="nav-title">Fabriku</span>
-    <span class="nav-badge">By Kenari</span>
-  </div>
+  <a href="#top" class="nav-brand" aria-label="Fabriku Beranda">
+    <img src="Image/fabriku_logo-removebg-preview.png" alt="Fabriku" class="nav-logo-img">
+  </a>
+
   <div class="nav-links">
-    <a href="#new" class="nav-link">Produk Baru</a>
-    <a href="#stock" class="nav-link">Cek Stok</a>
-    <a href="#best" class="nav-link active">Terlaris</a>
-    <a href="https://fabriku.com/catalog" class="nav-link" target="_blank">Katalog</a>
+    <a href="#top" class="nav-link active" onclick="setActiveNav(this)">Beranda</a>
+
+    <div class="nav-item">
+      <a href="https://fabriku.com/catalog" class="nav-link" target="_blank" rel="noopener" aria-haspopup="true">
+        Katalog
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+      <div class="nav-dropdown" role="menu">
+        <a href="https://fabriku.com/catalog/bamboo-cotton" target="_blank" rel="noopener">Bamboo Cotton</a>
+        <a href="https://fabriku.com/catalog/cotton" target="_blank" rel="noopener">Cotton</a>
+        <a href="https://fabriku.com/catalog/cotton-special" target="_blank" rel="noopener">Cotton Special</a>
+        <a href="https://fabriku.com/catalog/cvc" target="_blank" rel="noopener">CVC</a>
+        <a href="https://fabriku.com/catalog/fleece" target="_blank" rel="noopener">Fleece</a>
+        <a href="https://fabriku.com/catalog/knitease-danball" target="_blank" rel="noopener">Knitease Danball</a>
+        <a href="https://fabriku.com/catalog/starterpack" target="_blank" rel="noopener">Starterpack</a>
+      </div>
+    </div>
+
+    <a href="https://fabriku.com/stock" class="nav-link" target="_blank" rel="noopener">Cek Stok</a>
+
+    <div class="nav-item">
+      <a href="#artikel" class="nav-link" onclick="setActiveNav(this)" aria-haspopup="true">
+        Informasi Lainnya
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+      <div class="nav-dropdown" role="menu">
+        <a href="https://fabriku.com/versa-cotton" target="_blank" rel="noopener">Versa Cotton</a>
+        <a href="https://fabriku.com/e-catalogue" target="_blank" rel="noopener">Download E-catalogue</a>
+        <a href="https://fabriku.com/cara-pemesanan" target="_blank" rel="noopener">Cara Pemesanan</a>
+        <a href="https://fabriku.com/blog" target="_blank" rel="noopener">Artikel Kain</a>
+        <a href="https://fabriku.com/contact-us" target="_blank" rel="noopener">Lokasi Kantor</a>
+      </div>
+    </div>
+
+    <a href="https://api.whatsapp.com/send/?phone=6281111116110" class="nav-link" target="_blank" rel="noopener">Hubungi Kami</a>
   </div>
-  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()">
+
+  <div class="nav-cta">
+    <a href="https://api.whatsapp.com/send/?phone=6281111116110&text=Halo%20Fabriku%2C%20saya%20mau%20tanya" class="nav-wa" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+    <a href="https://fabriku.com/account/login" class="nav-login" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>Login</span>
+    </a>
+  </div>
+
+  <button class="nav-hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Menu">
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<div class="mobile-menu-backdrop" id="mobileMenuBackdrop" onclick="closeMobileMenu()"></div>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#new" class="nav-link" onclick="closeMobileMenu()">Produk Baru</a>
-  <a href="#stock" class="nav-link" onclick="closeMobileMenu()">Cek Stok</a>
-  <a href="#best" class="nav-link" onclick="closeMobileMenu()">Terlaris</a>
-  <a href="https://fabriku.com/catalog" class="nav-link" target="_blank">Katalog Lengkap</a>
+  <a href="#top" class="nav-link" onclick="closeMobileMenu()">Beranda</a>
+
+  <div class="m-group" id="mGroupKatalog">
+    <button type="button" class="m-group-toggle" onclick="toggleMobileGroup('mGroupKatalog')">
+      <span>Katalog</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="m-submenu">
+      <a href="https://fabriku.com/catalog/bamboo-cotton" target="_blank" rel="noopener" onclick="closeMobileMenu()">Bamboo Cotton</a>
+      <a href="https://fabriku.com/catalog/cotton" target="_blank" rel="noopener" onclick="closeMobileMenu()">Cotton</a>
+      <a href="https://fabriku.com/catalog/cotton-special" target="_blank" rel="noopener" onclick="closeMobileMenu()">Cotton Special</a>
+      <a href="https://fabriku.com/catalog/cvc" target="_blank" rel="noopener" onclick="closeMobileMenu()">CVC</a>
+      <a href="https://fabriku.com/catalog/fleece" target="_blank" rel="noopener" onclick="closeMobileMenu()">Fleece</a>
+      <a href="https://fabriku.com/catalog/knitease-danball" target="_blank" rel="noopener" onclick="closeMobileMenu()">Knitease Danball</a>
+      <a href="https://fabriku.com/catalog/starterpack" target="_blank" rel="noopener" onclick="closeMobileMenu()">Starterpack</a>
+    </div>
+  </div>
+
+  <a href="https://fabriku.com/cek-stok" class="nav-link" target="_blank" rel="noopener" onclick="closeMobileMenu()">Cek Stok</a>
+
+  <div class="m-group" id="mGroupInfo">
+    <button type="button" class="m-group-toggle" onclick="toggleMobileGroup('mGroupInfo')">
+      <span>Informasi Lainnya</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="m-submenu">
+      <a href="https://fabriku.com/versa-cotton" target="_blank" rel="noopener" onclick="closeMobileMenu()">Versa Cotton</a>
+      <a href="https://fabriku.com/e-catalogue" target="_blank" rel="noopener" onclick="closeMobileMenu()">Download E-catalogue</a>
+      <a href="https://fabriku.com/cara-pemesanan" target="_blank" rel="noopener" onclick="closeMobileMenu()">Cara Pemesanan</a>
+      <a href="https://fabriku.com/blog" target="_blank" rel="noopener" onclick="closeMobileMenu()">Artikel Kain</a>
+      <a href="https://fabriku.com/lokasi" target="_blank" rel="noopener" onclick="closeMobileMenu()">Lokasi Kantor</a>
+    </div>
+  </div>
+
+  <a href="https://api.whatsapp.com/send/?phone=6281111116110" class="nav-link" target="_blank" rel="noopener" onclick="closeMobileMenu()">Hubungi Kami</a>
+  <div class="mobile-menu-cta">
+    <a href="https://api.whatsapp.com/send/?phone=6281111116110&text=Halo%20Fabriku%2C%20saya%20mau%20tanya" class="nav-wa" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      <span>Chat WhatsApp</span>
+    </a>
+    <a href="https://fabriku.com/account/login" class="nav-login" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      <span>Login Akun</span>
+    </a>
+  </div>
 </div>
 
 <!-- ═══════════════════ HERO ═══════════════════ -->
@@ -1408,11 +2553,10 @@ button { font-family: inherit; cursor: pointer; }
     <h1>Fabriku By Kenari<br><span>Toko Bahan Kaos & Kain Premium Sejak 1967</span></h1>
     <p>Dapatkan Informasi Terbaru Tentang Produk & Penawaran Khusus Terbaik</p>
     <div class="hero-actions">
-      <a href="#new" class="btn btn-primary">
-        Lihat Produk Baru
+      <a href="https://fabriku.com/catalog" class="btn btn-primary" target="_blank" rel="noopener">
+        Cek Produk
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <a href="#stock" class="btn btn-outline">Cek Stok Sekarang</a>
     </div>
   </div>
 
@@ -1426,10 +2570,15 @@ button { font-family: inherit; cursor: pointer; }
 
   <!-- Slide Indicators -->
   <div class="hero-indicators" id="heroIndicators"></div>
+  <div class="hero-bottom-curve" aria-hidden="true">
+    <svg viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0,40 C300,10 600,40 900,15 C1050,5 1150,20 1200,10 L1200,40 L0,40 Z" fill="#f6faf9"/></svg>
+  </div>
 </section>
 
 <!-- ===================== INFORMASI & PROMO ===================== -->
 <section class="promo-section reveal" id="promo">
+  <div class="section-ambient gold"></div>
+  <div class="deco deco-ring" style="top:60px; right:40px;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.3" stroke-dasharray="3 6"/><circle cx="50" cy="50" r="28" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.28" stroke-dasharray="2 4"/></svg></div>
 
     <div class="section-header">
         <div>
@@ -1467,106 +2616,149 @@ button { font-family: inherit; cursor: pointer; }
     <div class="promo-dots" id="promoDots"></div>
 </section>
 
-<!-- ═══════════════════ NEW PRODUCTS ═══════════════════ -->
+<div class="section-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 C300,60 600,0 900,30 C1050,45 1150,20 1200,30 L1200,60 L0,60 Z" fill="#0f766e" opacity="0.04"/>
+    <path d="M0,40 C400,10 700,60 1050,25 C1150,15 1180,25 1200,30 L1200,60 L0,60 Z" fill="#c8a96e" opacity="0.03"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════ PRODUCT CATEGORY ═══════════════════ -->
 <section class="section-new reveal" id="new">
+  <div class="section-ambient teal"></div>
+  <div class="deco deco-ring" style="bottom:40px; left:20px;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.25" stroke-dasharray="3 6"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.3" stroke-dasharray="2 4"/></svg></div>
   <div class="section-header">
     <div>
-      <span class="section-eyebrow gold">Baru Hadir</span>
-      <h2 class="section-title">Produk Terbaru</h2>
-      <p class="section-desc">Pesan duluan sebelum kehabisan.</p>
-    </div>
-    <div class="carousel-controls">
-      <button class="carousel-btn inactive" id="prevBtn" onclick="carouselPrev()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button class="carousel-btn active" id="nextBtn" onclick="carouselNext()">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
+      <span class="section-eyebrow gold">Kategori Produk</span>
+      <h2 class="section-title">Product Category</h2>
+      <p class="section-desc">Jelajahi berbagai kategori bahan kaos &amp; kain pilihan kami.</p>
     </div>
   </div>
 
-  <div class="carousel-viewport" id="carouselViewport">
-    <div class="carousel-track" id="carouselTrack">
-      <div class="carousel-slide"><div class="product-card">
-        <div class="product-card-img">
-          <img src="Image/cover homepage utama-01.png" alt="CVC">
-          <span class="product-badge-new">Baru</span>
-          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 96.000</div></div>
-        </div>
-        <div class="product-card-body"><h3>CVC Premium</h3><div class="product-card-meta"><span class="product-jenis">CVC</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>42 warna</span></div></div>
-      </div></div>
-      <div class="carousel-slide"><div class="product-card">
-        <div class="product-card-img">
-          <img src="Image/cover homepage utama-03.png" alt="Cotton">
-          <span class="product-badge-new">Baru</span>
-          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 108.000</div></div>
-        </div>
-        <div class="product-card-body"><h3>Cotton Combed</h3><div class="product-card-meta"><span class="product-jenis">Cotton</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>77 warna</span></div></div>
-      </div></div>
-      <div class="carousel-slide"><div class="product-card">
-        <div class="product-card-img">
-          <img src="Image/cover homepage utama-04.png" alt="Cotton Special">
-          <span class="product-badge-new">Baru</span>
-          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 103.000</div></div>
-        </div>
-        <div class="product-card-body"><h3>Cotton Special</h3><div class="product-card-meta"><span class="product-jenis">Cotton Special</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>36 warna</span></div></div>
-      </div></div>
-      <div class="carousel-slide"><div class="product-card">
-        <div class="product-card-img">
-          <img src="Image/cover homepage utama-06.png" alt="Cotton Fleece">
-          <span class="product-badge-new">Baru</span>
-          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 112.000</div></div>
-        </div>
-        <div class="product-card-body"><h3>Cotton Fleece</h3><div class="product-card-meta"><span class="product-jenis">Fleece</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>28 warna</span></div></div>
-      </div></div>
-      <div class="carousel-slide"><div class="product-card">
-        <div class="product-card-img">
-          <img src="Image/cover homepage utama-02.png" alt="Knitease Danball">
-          <span class="product-badge-new">Baru</span>
-          <div class="product-price-tag"><div class="product-price-label">Mulai</div><div class="product-price-value">Rp 98.000</div></div>
-        </div>
-        <div class="product-card-body"><h3>Knitease Danball</h3><div class="product-card-meta"><span class="product-jenis">M-TIIS Flexxair</span><span class="product-warna"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>18 warna</span></div></div>
-      </div></div>
-    </div>
+  <div class="recommended-grid" id="categoryGrid">
+    <!-- Cards injected via JS below -->
   </div>
-  <div class="carousel-dots" id="carouselDots"></div>
 </section>
 
-<!-- ═══════════════════ STOCK INFORMATION ═══════════════════ -->
-<section class="section-stock reveal" id="stock">
-  <div class="stock-inner">
-    <div class="section-header">
-      <div>
-        <span class="section-eyebrow" style="color:var(--teal-300);">Update Langsung</span>
-        <h2 class="section-title" style="color:var(--white);">Stok Kain Saat Ini</h2>
-        <p class="section-desc" style="color:rgba(255,255,255,0.5);">Lihat stok kain yang tersedia langsung dari gudang kami.</p>
-      </div>
-      <div class="stock-sync-badge">
-        <span class="live-dot"></span>
-        <span id="syncTime">Sync terakhir: memuat...</span>
-      </div>
+<!-- ═══════════════════ RECOMMENDED PRODUCTS ═══════════════════ -->
+<section class="section-recommended reveal" id="recommended">
+  <div class="section-ambient gold"></div>
+  <div class="deco deco-ring" style="bottom:60px; left:40px;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.3" stroke-dasharray="3 6"/><circle cx="50" cy="50" r="28" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.28" stroke-dasharray="2 4"/></svg></div>
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow">Rekomendasi</span>
+      <h2 class="section-title rec-title"><strong>Rekomendasi</strong> Terbaru!</h2>
+      <p class="section-desc">Kain pilihan yang paling banyak dicari dan direkomendasikan pelanggan kami.</p>
     </div>
-    <div class="stock-summary">
-      <div class="stock-stat-card">
-        <div class="stock-stat-label">Stok Tersedia</div>
-        <div class="stock-stat-value"><span id="totalStockNum">0</span> <span class="stock-stat-unit">Kg</span></div>
-      </div>
-      <div class="stock-stat-card">
-        <div class="stock-stat-label">Kategori Produk</div>
-        <div class="stock-stat-value" id="totalKategori">0</div>
-      </div>
-      <div class="stock-stat-card">
-        <div class="stock-stat-label">Varian Tersedia</div>
-        <div class="stock-stat-value" id="totalVarian">0</div>
-      </div>
+  </div>
+
+  <div class="recommended-grid" id="recommendedGrid">
+    <!-- Cards injected via JS below -->
+  </div>
+
+  <div class="recommended-cta-wrap">
+    <a href="https://fabriku.com/catalog" target="_blank" rel="noopener" class="btn btn-outline">
+      Lihat Semua Rekomendasi
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ═══════════════════ KENAPA HARUS BELANJA DI FABRIKU ═══════════════════ -->
+<section class="section-why reveal" id="why">
+  <div class="section-ambient mixed"></div>
+  <div class="deco deco-dots" style="top:40px; left:20px;"><svg viewBox="0 0 100 100"><g fill="#0f766e" opacity="0.35"><circle cx="10" cy="10" r="2.5"/><circle cx="30" cy="10" r="2.5"/><circle cx="50" cy="10" r="2.5"/><circle cx="70" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="10" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="50" cy="30" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="90" cy="30" r="2.5"/><circle cx="10" cy="50" r="2.5"/><circle cx="30" cy="50" r="2.5"/><circle cx="50" cy="50" r="2.5"/><circle cx="70" cy="50" r="2.5"/><circle cx="90" cy="50" r="2.5"/></g></svg></div>
+  <div class="deco deco-ring" style="bottom:40px; right:30px;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.3" stroke-dasharray="3 6"/><circle cx="50" cy="50" r="28" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.28" stroke-dasharray="2 4"/></svg></div>
+
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow gold">Kenapa Fabriku?</span>
+      <h2 class="section-title">Kenapa Harus Belanja di Fabriku?</h2>
+      <p class="section-desc">Lebih dari sekadar toko kain, kami hadir dengan nilai lebih yang membedakan Fabriku dari yang lain.</p>
     </div>
-    <div class="stock-grid" id="stockGrid"></div>
-    <p class="stock-footnote">* Stok diupdate otomatis dari gudang Fabriku. Untuk order besar, langsung hubungi kami.</p>
+  </div>
+
+  <div class="why-grid">
+
+    <!-- 1. Kualitas Terbaik & Stok Siap -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <h3>Kualitas Terbaik &amp; Stok Siap</h3>
+      <p>Kami selalu memastikan kualitas terbaik dan ketersediaan stok yang optimal.</p>
+    </div>
+
+    <!-- 2. Pesanan Khusus -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <h3>Pesanan Khusus</h3>
+      <p>Kami juga melayani pesanan khusus sesuai kebutuhan Anda.</p>
+    </div>
+
+    <!-- 3. Pilihan Warna Terkurasi -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="8.5" cy="7.5" r="1.5" fill="currentColor" stroke="none"/><circle cx="6.5" cy="12.5" r="1.5" fill="currentColor" stroke="none"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.62-.38-1.01 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.5-9-10-9z"/></svg>
+      </div>
+      <h3>Pilihan Warna Terkurasi</h3>
+      <p>Pilihan warna yang dikurasi dengan teliti, memastikan kualitas dan gaya terbaik di setiap nuansa.</p>
+    </div>
+
+    <!-- 4. Teknologi Berkelanjutan -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2.96c1.4 3.63.87 8.05-1.05 11.35-1.5 2.54-4.04 4.35-6.15 5.69z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg>
+      </div>
+      <h3>Teknologi Berkelanjutan</h3>
+      <p>Kami berkomitmen menghasilkan produk yang berkelanjutan dan ramah lingkungan.</p>
+    </div>
+
+    <!-- 5. Layanan Konsultasi -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
+      </div>
+      <h3>Layanan Konsultasi</h3>
+      <p>Layanan konsultasi ahli untuk membantu Anda membuat pilihan terbaik sesuai kebutuhan.</p>
+    </div>
+
+    <!-- 6. Solusi Kain Satu Pintu -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1-5h16l1 5M4 9v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M9 21v-6h6v6"/></svg>
+      </div>
+      <h3>Solusi Kain Satu Pintu</h3>
+      <p>Destinasi lengkap untuk kain premium, disesuaikan dengan setiap kebutuhan Anda.</p>
+    </div>
+
+    <!-- 7. Harga Kompetitif -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      </div>
+      <h3>Harga Kompetitif</h3>
+      <p>Kain berkualitas tinggi dengan harga kompetitif yang sesuai anggaran Anda.</p>
+    </div>
+
+    <!-- 8. Layanan Digital Printing -->
+    <div class="why-card">
+      <div class="why-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </div>
+      <h3>Layanan Digital Printing</h3>
+      <p>Layanan digital printing premium untuk desain yang cerah, presisi, dan tahan lama.</p>
+    </div>
+
   </div>
 </section>
 
 <!-- ═══════════════════ BEST SELLERS ═══════════════════ -->
 <section class="section-best reveal" id="best">
+  <div class="section-ambient mixed"></div>
+  <div class="deco deco-dots" style="top:30px; right:20px;"><svg viewBox="0 0 100 100"><g fill="#c8a96e" opacity="0.35"><circle cx="10" cy="10" r="2.5"/><circle cx="30" cy="10" r="2.5"/><circle cx="50" cy="10" r="2.5"/><circle cx="70" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="10" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="50" cy="30" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="90" cy="30" r="2.5"/><circle cx="10" cy="50" r="2.5"/><circle cx="30" cy="50" r="2.5"/><circle cx="50" cy="50" r="2.5"/><circle cx="70" cy="50" r="2.5"/><circle cx="90" cy="50" r="2.5"/><circle cx="10" cy="70" r="2.5"/><circle cx="30" cy="70" r="2.5"/><circle cx="50" cy="70" r="2.5"/><circle cx="70" cy="70" r="2.5"/><circle cx="90" cy="70" r="2.5"/><circle cx="10" cy="90" r="2.5"/><circle cx="30" cy="90" r="2.5"/><circle cx="50" cy="90" r="2.5"/><circle cx="70" cy="90" r="2.5"/><circle cx="90" cy="90" r="2.5"/></g></svg></div>
   <div style="margin-bottom:28px;">
     <span class="section-eyebrow gold">Best Seller</span>
     <h2 class="section-title">Paling Laris Bulan Ini</h2>
@@ -1580,9 +2772,18 @@ button { font-family: inherit; cursor: pointer; }
   </div>
 </section>
 
+<div class="section-divider" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 C300,60 600,0 900,30 C1050,45 1150,20 1200,30 L1200,60 L0,60 Z" fill="#c8a96e" opacity="0.05"/>
+    <path d="M0,40 C400,10 700,60 1050,25 C1150,15 1180,25 1200,30 L1200,60 L0,60 Z" fill="#0f766e" opacity="0.03"/>
+  </svg>
+</div>
+
 <!-- ================= OUR PARTNERS ================= -->
 
 <section class="partners-section reveal">
+  <div class="section-ambient teal"></div>
+  <div class="deco deco-dots" style="top:30px; right:20px;"><svg viewBox="0 0 100 100"><g fill="#0f766e" opacity="0.35"><circle cx="10" cy="10" r="2.5"/><circle cx="30" cy="10" r="2.5"/><circle cx="50" cy="10" r="2.5"/><circle cx="70" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="10" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="50" cy="30" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="90" cy="30" r="2.5"/><circle cx="10" cy="50" r="2.5"/><circle cx="30" cy="50" r="2.5"/><circle cx="50" cy="50" r="2.5"/><circle cx="70" cy="50" r="2.5"/><circle cx="90" cy="50" r="2.5"/><circle cx="10" cy="70" r="2.5"/><circle cx="30" cy="70" r="2.5"/><circle cx="50" cy="70" r="2.5"/><circle cx="70" cy="70" r="2.5"/><circle cx="90" cy="70" r="2.5"/><circle cx="10" cy="90" r="2.5"/><circle cx="30" cy="90" r="2.5"/><circle cx="50" cy="90" r="2.5"/><circle cx="70" cy="90" r="2.5"/><circle cx="90" cy="90" r="2.5"/></g></svg></div>
 
     <div class="partners-header">
     <span class="partners-eyebrow">
@@ -1657,21 +2858,14 @@ button { font-family: inherit; cursor: pointer; }
     <div class="container">
         <div class="testimonial-header">
             <span class="section-eyebrow">TESTIMONIALS</span>
-            <h2>Apa Kata Mereka <span>Tentang Fabriku?</span></h2>
-            <p>
-                Dengarkan pengalaman pelanggan, owner brand clothing,
-                konveksi, dan UMKM yang telah mempercayakan kebutuhan kainnya kepada Fabriku.
-            </p>
+            <h2>Apa Kata Mereka Tentang Fabriku?</h2>
+            <p>Cerita nyata dari pelanggan yang telah mempercayakan kebutuhan kainnya kepada Fabriku.</p>
         </div>
 
         <div class="testimonial-wrapper">
-            <!-- LEFT — Video (uncropped, natural aspect) -->
+            <!-- LEFT — Video -->
             <div class="tst-video-wrap">
                 <div class="tst-video" id="testimonialScreen" data-type="ig">
-                    <div class="tst-video-badge">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                        <span>Testimoni</span>
-                    </div>
                     <iframe
                         id="testimonialFrame"
                         src=""
@@ -1686,13 +2880,9 @@ button { font-family: inherit; cursor: pointer; }
             <!-- RIGHT — Info + Chip selector -->
             <div class="tst-info">
                 <div class="tst-info-current" id="testimonialInfo">
-                    <div class="tst-info-quote">&ldquo;</div>
                     <h3 id="tstName">—</h3>
                     <div class="role" id="tstRole">—</div>
-                    <div class="tst-info-stars">★★★★★</div>
                 </div>
-
-                <div class="tst-info-divider">Pilih Testimoni</div>
 
                 <div class="tst-selector" id="testimonialList"></div>
             </div>
@@ -1700,8 +2890,160 @@ button { font-family: inherit; cursor: pointer; }
     </div>
 </section>
 
+<!-- ═══════════════════ E-CATALOGUE DOWNLOAD ═══════════════════ -->
+<section class="section-catalog reveal" id="ecatalog">
+  <!-- Blurred echo of the catalog cover, used as atmospheric backdrop -->
+  <img class="catalog-bg-echo" src="Image/ecatalogue.jpg" alt="" aria-hidden="true" loading="lazy">
+
+  <div class="section-catalog-inner">
+
+    <!-- LEFT: Copy + CTAs -->
+    <div class="catalog-content">
+      <span class="catalog-eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        E-Catalogue
+      </span>
+      <h2 class="catalog-title">Download E-Catalogue Fabriku</h2>
+      <p class="catalog-desc">Semua koleksi kain kaos dalam satu file. Pilih katalog sesuai kebutuhanmu.</p>
+
+      <div class="catalog-actions">
+        <a href="https://drive.google.com/file/d/1y6Fr2Gr_DNmvCKQAoEZeRTT3BsLU1Axi/view" target="_blank" rel="noopener" class="btn-catalog btn-catalog-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Katalog Reguler
+        </a>
+        <a href="https://drive.google.com/file/d/1M8SVXBAWDJFodDr5TnPpxbL6Onh3YSiM/view" target="_blank" rel="noopener" class="btn-catalog btn-catalog-secondary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Katalog Spesial
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Catalog cover -->
+    <div class="catalog-visual">
+      <div class="catalog-cover">
+        <img src="Image/ecatalogue.jpg" alt="Fabriku Fabric Catalog" loading="lazy">
+      </div>
+      <div class="catalog-cover-chip">OEKO-TEX® Certified</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider tilt-up" aria-hidden="true">
+  <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+    <path d="M0,30 C300,60 600,0 900,30 C1050,45 1150,20 1200,30 L1200,60 L0,60 Z" fill="#0f766e" opacity="0.04"/>
+    <path d="M0,40 C400,10 700,60 1050,25 C1150,15 1180,25 1200,30 L1200,60 L0,60 Z" fill="#c8a96e" opacity="0.03"/>
+  </svg>
+</div>
+
+<!-- ═══════════════════ OUTLET LOCATIONS ═══════════════════ -->
+<section class="section-outlet reveal" id="outlet">
+  <div class="section-ambient teal"></div>
+  <div class="deco deco-ring" style="top:60px; right:40px;"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.28" stroke-dasharray="3 6"/><circle cx="50" cy="50" r="30" fill="none" stroke="#c8a96e" stroke-width="1.5" opacity="0.3" stroke-dasharray="2 4"/></svg></div>
+
+  <div class="section-header">
+    <div>
+      <span class="section-eyebrow">Kunjungi Kami</span>
+      <h2 class="section-title">Outlet Fabriku</h2>
+      <p class="section-desc">Temui langsung koleksi kain kami di outlet terdekat.</p>
+    </div>
+  </div>
+
+  <div class="outlet-grid">
+    <!-- Bandung - Kenari -->
+    <div class="outlet-card">
+      <div class="outlet-card-img">
+        <img src="Image/Kantor Kenari.webp" alt="Outlet Fabriku Bandung - Kenari" loading="lazy">
+        <span class="outlet-city-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bandung
+        </span>
+      </div>
+      <div class="outlet-card-body">
+        <div class="outlet-name">Fabriku Kenari</div>
+        <div class="outlet-city-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bandung, Jawa Barat
+        </div>
+        <a href="https://maps.app.goo.gl/cBMMPWu2t37EbNXk7" target="_blank" rel="noopener" class="btn-outlet-maps" aria-label="Buka Google Maps outlet Bandung Kenari">
+          Lihat di Google Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bandung - Pasirkoja -->
+    <div class="outlet-card">
+      <div class="outlet-card-img">
+        <img src="Image/Kantor Pasirkoja.jpg" alt="Outlet Fabriku Bandung - Pasirkoja" loading="lazy">
+        <span class="outlet-city-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bandung
+        </span>
+      </div>
+      <div class="outlet-card-body">
+        <div class="outlet-name">Fabriku Pasirkoja</div>
+        <div class="outlet-city-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Bandung, Jawa Barat
+        </div>
+        <a href="https://maps.app.goo.gl/Qz6uEjmebrmdcmRT7" target="_blank" rel="noopener" class="btn-outlet-maps" aria-label="Buka Google Maps outlet Bandung Pasirkoja">
+          Lihat di Google Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Yogyakarta -->
+    <div class="outlet-card">
+      <div class="outlet-card-img">
+        <img src="Image/Kantor Yogyakarta.webp" alt="Outlet Fabriku Yogyakarta" loading="lazy">
+        <span class="outlet-city-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Yogyakarta
+        </span>
+      </div>
+      <div class="outlet-card-body">
+        <div class="outlet-name">Fabriku Yogyakarta</div>
+        <div class="outlet-city-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Yogyakarta, DIY
+        </div>
+        <a href="https://maps.app.goo.gl/m1o38Q4UQbL7cbDs8" target="_blank" rel="noopener" class="btn-outlet-maps" aria-label="Buka Google Maps outlet Yogyakarta">
+          Lihat di Google Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Surabaya -->
+    <div class="outlet-card">
+      <div class="outlet-card-img">
+        <img src="Image/Kantor Surabaya.webp" alt="Outlet Fabriku Surabaya" loading="lazy">
+        <span class="outlet-city-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Surabaya
+        </span>
+      </div>
+      <div class="outlet-card-body">
+        <div class="outlet-name">Fabriku Surabaya</div>
+        <div class="outlet-city-line">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Surabaya, Jawa Timur
+        </div>
+        <a href="https://maps.app.goo.gl/WQBVg6cnK1phKFQaA" target="_blank" rel="noopener" class="btn-outlet-maps" aria-label="Buka Google Maps outlet Surabaya">
+          Lihat di Google Maps
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ═══════════════════ ARTIKEL / INFORMASI BAHAN ═══════════════════ -->
 <section class="section-artikel reveal" id="artikel">
+  <div class="section-ambient mixed"></div>
+  <div class="deco deco-dots" style="top:30px; right:20px;"><svg viewBox="0 0 100 100"><g fill="#0f766e" opacity="0.35"><circle cx="10" cy="10" r="2.5"/><circle cx="30" cy="10" r="2.5"/><circle cx="50" cy="10" r="2.5"/><circle cx="70" cy="10" r="2.5"/><circle cx="90" cy="10" r="2.5"/><circle cx="10" cy="30" r="2.5"/><circle cx="30" cy="30" r="2.5"/><circle cx="50" cy="30" r="2.5"/><circle cx="70" cy="30" r="2.5"/><circle cx="90" cy="30" r="2.5"/><circle cx="10" cy="50" r="2.5"/><circle cx="30" cy="50" r="2.5"/><circle cx="50" cy="50" r="2.5"/><circle cx="70" cy="50" r="2.5"/><circle cx="90" cy="50" r="2.5"/><circle cx="10" cy="70" r="2.5"/><circle cx="30" cy="70" r="2.5"/><circle cx="50" cy="70" r="2.5"/><circle cx="70" cy="70" r="2.5"/><circle cx="90" cy="70" r="2.5"/><circle cx="10" cy="90" r="2.5"/><circle cx="30" cy="90" r="2.5"/><circle cx="50" cy="90" r="2.5"/><circle cx="70" cy="90" r="2.5"/><circle cx="90" cy="90" r="2.5"/></g></svg></div>
   <div class="section-header">
     <div>
       <span class="section-eyebrow gold">Info & Edukasi</span>
@@ -1720,47 +3062,163 @@ button { font-family: inherit; cursor: pointer; }
   </div>
 </section>
 
-<!-- ═══════════════════ CTA ═══════════════════ -->
-<section class="section-cta reveal">
-  <div class="cta-box">
-    <div class="cta-circle c1"></div><div class="cta-circle c2"></div>
-    <div class="cta-content">
-      <h2>Mau Langsung Pesan?</h2>
-      <p>Sebagai member, kamu bisa order lebih dulu dan dapat harga spesial. Langsung chat tim kami untuk pesan kain.</p>
-      <div class="cta-actions">
-        <a href="https://api.whatsapp.com/send/?phone=6281111116110" target="_blank" class="btn btn-gold">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-          Hubungi via WhatsApp
-        </a>
-        <a href="https://fabriku.com/catalog" target="_blank" class="btn btn-ghost">Lihat Katalog Lengkap</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════════════════ FOOTER ═══════════════════ -->
 <footer class="footer">
-  <p>&copy; 2026 Fabriku — Khusus pelanggan member. Harga &amp; stok bisa berubah kapan saja.</p>
+  <div class="footer-inner">
+
+    <!-- TOP: Brand + description + socials -->
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <img class="footer-logo" src="Image/fabriku_logo-removebg-preview.png" alt="Fabriku" onerror="this.style.display='none'">
+      </div>
+
+      <p class="footer-desc" style="margin:0;">
+        Fabriku beroperasi di pasar tekstil sebagai produsen dan pedagang.
+        Seiring waktu, ragam produk tekstil yang dihasilkan semakin berkembang.
+      </p>
+
+      <div class="footer-socials" aria-label="Media sosial Fabriku">
+        <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook Fabriku">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.437 21.878v-6.988H7.898V12h2.539V9.797c0-2.506 1.492-3.891 3.777-3.891 1.094 0 2.238.195 2.238.195v2.461h-1.262c-1.242 0-1.629.771-1.629 1.562V12h2.773l-.443 2.89h-2.33v6.988A10.003 10.003 0 0 0 22 12Z"/></svg>
+        </a>
+        <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok Fabriku">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.87a8.16 8.16 0 0 0 4.77 1.52V6.94a4.85 4.85 0 0 1-1.84-.25Z"/></svg>
+        </a>
+        <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram Fabriku">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- COLUMNS -->
+    <div class="footer-cols">
+
+      <!-- Col 1: Info -->
+      <div class="footer-col">
+        <h4>Informasi</h4>
+        <ul class="footer-links">
+          <li><a href="#">Metode Pembayaran</a></li>
+          <li><a href="#">Informasi Produk</a></li>
+          <li><a href="#">Cara Pemesanan</a></li>
+          <li><a href="#">Syarat Dan Ketentuan</a></li>
+          <li><a href="#">Fresh Order</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 2: Akun -->
+      <div class="footer-col">
+        <h4>Akun</h4>
+        <ul class="footer-links">
+          <li><a href="#">Akun Saya</a></li>
+          <li><a href="#">Riwayat Pesanan</a></li>
+          <li><a href="#">Daftar Keinginan</a></li>
+          <li><a href="https://fabriku.com/blog" target="_blank" rel="noopener">Artikel</a></li>
+          <li><a href="#">Tag Artikel</a></li>
+          <li><a href="#">Portal</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Alamat Kantor -->
+      <div class="footer-col">
+        <h4>Alamat Kantor</h4>
+        <div class="footer-addresses">
+          <div class="footer-address-group">
+            <h5>Kantor Bandung</h5>
+            <a href="https://maps.app.goo.gl/cBMMPWu2t37EbNXk7" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Outlet Kenari
+            </a><br>
+            <a href="https://maps.app.goo.gl/Qz6uEjmebrmdcmRT7" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Outlet Pasirkoja
+            </a>
+          </div>
+          <div class="footer-address-group">
+            <h5>Kantor Yogyakarta</h5>
+            <a href="https://maps.app.goo.gl/m1o38Q4UQbL7cbDs8" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Outlet Yogyakarta
+            </a>
+          </div>
+          <div class="footer-address-group">
+            <h5>Kantor Surabaya</h5>
+            <a href="https://maps.app.goo.gl/WQBVg6cnK1phKFQaA" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Outlet Surabaya
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 4: Hubungi Kami -->
+      <div class="footer-col">
+        <h4>Hubungi Kami</h4>
+        <div class="footer-contact">
+          <a href="https://api.whatsapp.com/send/?phone=6281111116110" target="_blank" rel="noopener" class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z"/></svg>
+            </span>
+            0811-1111-6110
+          </a>
+          <a href="mailto:cs@fabriku.com" class="footer-contact-item">
+            <span class="footer-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            cs@fabriku.com
+          </a>
+          <div class="footer-contact-socials">
+            <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Facebook Fabriku">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12A10 10 0 1 0 10.437 21.878v-6.988H7.898V12h2.539V9.797c0-2.506 1.492-3.891 3.777-3.891 1.094 0 2.238.195 2.238.195v2.461h-1.262c-1.242 0-1.629.771-1.629 1.562V12h2.773l-.443 2.89h-2.33v6.988A10.003 10.003 0 0 0 22 12Z"/></svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok Fabriku">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5.8 20.1a6.34 6.34 0 0 0 10.86-4.43V8.87a8.16 8.16 0 0 0 4.77 1.52V6.94a4.85 4.85 0 0 1-1.84-.25Z"/></svg>
+            </a>
+            <a href="#" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram Fabriku">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 <span class="brand-highlight">Fabriku</span>. Hak cipta dilindungi Undang-undang.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Tentang Kami</a>
+        <span class="sep">/</span>
+        <a href="#">Hubungi Kami</a>
+      </div>
+    </div>
+
+  </div>
 </footer>
 
 <!-- ═══════════════════ MOBILE BOTTOM NAV ═══════════════════ -->
 <div class="bottom-nav" id="bottomNav">
   <div class="bottom-nav-inner">
-    <a href="#new" class="bottom-nav-item" onclick="scrollToSection(event,'new')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
-      <span>Baru</span>
+    <a href="#top" class="bottom-nav-item active" onclick="scrollToTop(event)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
     </a>
-    <a href="#stock" class="bottom-nav-item active" onclick="scrollToSection(event,'stock')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
-      <span>Stok</span>
+    <a href="https://fabriku.com/catalog" class="bottom-nav-item" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Katalog</span>
     </a>
-    <a href="#best" class="bottom-nav-item" onclick="scrollToSection(event,'best')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      <span>Terlaris</span>
+    <a href="https://api.whatsapp.com/send/?phone=6281111116110&text=Halo%20Fabriku%2C%20saya%20mau%20tanya" class="bottom-nav-item wa-center" target="_blank" rel="noopener">
+      <div class="wa-bubble">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </div>
+      <span>Hubungi CS</span>
     </a>
-    <a href="https://api.whatsapp.com/send/?phone=6281111116110" class="bottom-nav-item" target="_blank">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-      <span>Chat</span>
+    <a href="https://fabriku.com/cek-stok" class="bottom-nav-item" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+      <span>Cek Stok</span>
+    </a>
+    <a href="https://fabriku.com/account/login" class="bottom-nav-item" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Akun</span>
     </a>
   </div>
 </div>
@@ -1768,33 +3226,88 @@ button { font-family: inherit; cursor: pointer; }
 <script>
 // ═══════════════════ MOBILE MENU ═══════════════════
 function toggleMobileMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
+  var m = document.getElementById('mobileMenu');
+  var b = document.getElementById('mobileMenuBackdrop');
+  var h = document.getElementById('hamburgerBtn');
+  m.classList.toggle('open');
+  b.classList.toggle('open');
+  h.classList.toggle('open');
 }
 function closeMobileMenu() {
   document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('mobileMenuBackdrop').classList.remove('open');
+  document.getElementById('hamburgerBtn').classList.remove('open');
+  // Also collapse any open mobile groups
+  document.querySelectorAll('.m-group.open').forEach(function(g){ g.classList.remove('open'); });
+}
+function toggleMobileGroup(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  // Close others (accordion behavior)
+  document.querySelectorAll('.m-group').forEach(function(g){
+    if (g !== el) g.classList.remove('open');
+  });
+  el.classList.toggle('open');
+}
+
+// ═══════════════════ DESKTOP DROPDOWN (touch / click-outside) ═══════════════════
+(function(){
+  var items = document.querySelectorAll('.navbar .nav-item');
+  items.forEach(function(item){
+    var trigger = item.querySelector('.nav-link');
+    var chev = item.querySelector('.chev');
+    if (!trigger || !chev) return;
+    // Tapping the chevron opens/closes the dropdown instead of following the link.
+    chev.addEventListener('click', function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      items.forEach(function(i){ if (i !== item) i.classList.remove('open'); });
+      item.classList.toggle('open');
+    });
+  });
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.navbar .nav-item')) {
+      items.forEach(function(i){ i.classList.remove('open'); });
+    }
+  });
+  // Close on Escape
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') items.forEach(function(i){ i.classList.remove('open'); });
+  });
+})();
+
+function scrollToTop(e) {
+  e.preventDefault();
+  closeMobileMenu();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.querySelectorAll('.bottom-nav-item').forEach(function(b) { b.classList.remove('active'); });
+  e.currentTarget.classList.add('active');
 }
 
 function scrollToSection(e, id) {
   e.preventDefault();
   closeMobileMenu();
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  document.querySelectorAll('.bottom-nav-item').forEach(b => b.classList.remove('active'));
+  var target = document.getElementById(id);
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.querySelectorAll('.bottom-nav-item').forEach(function(b) { b.classList.remove('active'); });
   e.currentTarget.classList.add('active');
 }
 
-// Active section detection for bottom nav
-const sections = ['new', 'stock', 'best'];
-window.addEventListener('scroll', () => {
-  const scrollY = window.scrollY + 200;
-  let current = '';
-  sections.forEach(id => {
-    const el = document.getElementById(id);
-    if (el && el.offsetTop <= scrollY) current = id;
-  });
-  document.querySelectorAll('.bottom-nav-item').forEach(b => {
-    const href = b.getAttribute('href');
-    b.classList.toggle('active', href === '#' + current);
-  });
+// Set active state on desktop nav links
+function setActiveNav(el) {
+  document.querySelectorAll('.navbar .nav-links .nav-link').forEach(function(l) { l.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// Highlight "Beranda" bottom-nav item when near top
+window.addEventListener('scroll', function() {
+  var isTop = window.scrollY < 200;
+  var homeBtn = document.querySelector('.bottom-nav-item[href="#top"]');
+  if (homeBtn && isTop) {
+    document.querySelectorAll('.bottom-nav-item').forEach(function(b) { b.classList.remove('active'); });
+    homeBtn.classList.add('active');
+  }
 });
 
 // ═══════════════════ SCROLL REVEAL ═══════════════════
@@ -1886,129 +3399,9 @@ window.addEventListener("resize",updatePromo);
 setInterval(promoNext,5000);
 
 updatePromo();
-// ═══════════════════ CAROUSEL ═══════════════════
-let carouselIndex = 0;
-let visibleCards = 3;
-
-function getVisibleCards() {
-  const w = window.innerWidth;
-  if (w <= 480) return 2;
-  if (w <= 768) return 2;
-  return 3;
-}
-function getMaxIndex() { return 5 - visibleCards; }
-
-function updateCarousel() {
-  const track = document.getElementById('carouselTrack');
-  track.style.transform = 'translateX(-' + (carouselIndex * (100 / visibleCards)) + '%)';
-  document.getElementById('prevBtn').className = 'carousel-btn ' + (carouselIndex <= 0 ? 'inactive' : 'active');
-  document.getElementById('nextBtn').className = 'carousel-btn ' + (carouselIndex >= getMaxIndex() ? 'inactive' : 'active');
-  renderDots();
-}
-function carouselPrev() { if (carouselIndex > 0) { carouselIndex--; updateCarousel(); } }
-function carouselNext() { if (carouselIndex < getMaxIndex()) { carouselIndex++; updateCarousel(); } }
-function renderDots() {
-  var dots = document.getElementById('carouselDots');
-  dots.innerHTML = '';
-  for (var i = 0; i <= getMaxIndex(); i++) {
-    var d = document.createElement('button');
-    d.className = 'carousel-dot ' + (i === carouselIndex ? 'active' : 'inactive');
-    d.setAttribute('data-i', i);
-    d.onclick = function() { carouselIndex = parseInt(this.getAttribute('data-i')); updateCarousel(); };
-    dots.appendChild(d);
-  }
-}
-
-// Touch swipe
-var touchStartX = null;
-var vp = document.getElementById('carouselViewport');
-vp.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
-vp.addEventListener('touchend', function(e) {
-  if (touchStartX === null) return;
-  var diff = touchStartX - e.changedTouches[0].clientX;
-  if (Math.abs(diff) > 40) { diff > 0 ? carouselNext() : carouselPrev(); }
-  touchStartX = null;
-});
-
-function syncCarouselSize() {
-  visibleCards = getVisibleCards();
-  if (carouselIndex > getMaxIndex()) carouselIndex = getMaxIndex();
-  var pct = (100 / visibleCards) + '%';
-  document.querySelectorAll('.carousel-slide').forEach(function(s) { s.style.minWidth = pct; });
-  updateCarousel();
-}
-window.addEventListener('resize', syncCarouselSize);
-syncCarouselSize();
-
-// ═══════════════════ STOCK DATA ═══════════════════
-var stockProducts = [
-  { name: "Cotton Combed", stock: 12480, maxStock: 15000, status: "high", statusLabel: "Stok Aman", varian: ["20s","24s","28s","30s","40s"], image: "Image/cover homepage utama-03.png" },
-  { name: "CVC", stock: 6200, maxStock: 10000, status: "medium", statusLabel: "Stok Sedang", varian: ["20s","24s","30s"], image: "Image/cover homepage utama-01.png" },
-  { name: "Cotton Special", stock: 8750, maxStock: 12000, status: "high", statusLabel: "Stok Aman", varian: ["Versa Heavy","Elastech","24s Washed","Printing","Supreme"], image: "Image/cover homepage utama-04.png" },
-  { name: "Bamboo Cotton", stock: 4320, maxStock: 8000, status: "medium", statusLabel: "Stok Sedang", varian: ["30s"], image: "Image/cover homepage utama-03.png" },
-  { name: "Cotton Fleece", stock: 3400, maxStock: 6000, status: "medium", statusLabel: "Stok Sedang", varian: ["Cotton","TC / CVC"], image: "Image/cover homepage utama-06.png" },
-  { name: "Knitease Danball", stock: 1850, maxStock: 5000, status: "low", statusLabel: "Stok Terbatas", varian: ["M-TIIS Flexxair"], image: "Image/cover homepage utama-02.png" },
-];
-
-function renderStockCards() {
-  var grid = document.getElementById('stockGrid');
-  grid.innerHTML = stockProducts.map(function(p) {
-    var pct = Math.round((p.stock / p.maxStock) * 100);
-    var vars = p.varian.map(function(v) { return '<span class="stock-variant-tag">' + v + '</span>'; }).join('');
-    return '<div class="stock-card">' +
-      '<div class="stock-card-image">' +
-        '<img src="' + p.image + '" alt="' + p.name + '">' +
-        '<span class="stock-status ' + p.status + '">' + p.statusLabel + '</span>' +
-      '</div>' +
-      '<div class="stock-card-content">' +
-        '<div class="stock-card-header">' +
-          '<span class="stock-card-name">' + p.name + '</span>' +
-        '</div>' +
-        '<div class="stock-card-amount">' +
-          '<span class="stock-card-number">' + p.stock.toLocaleString('id-ID') + '</span>' +
-          '<span class="stock-card-unit">Kg</span>' +
-        '</div>' +
-        '<div class="stock-card-bar"><div class="stock-card-bar-fill ' + p.status + '" style="width:' + pct + '%"></div></div>' +
-        '<div class="stock-card-variants">' + vars + '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-}
-
-// ═══════════════════ ANIMATED COUNTERS ═══════════════════
-function animateCounter(el, target, duration) {
-  duration = duration || 1200;
-  var start = performance.now();
-  function step(now) {
-    var progress = Math.min((now - start) / duration, 1);
-    var eased = 1 - Math.pow(1 - progress, 3);
-    el.textContent = Math.floor(eased * target).toLocaleString('id-ID');
-    if (progress < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-function initCounters() {
-  var totalStock = stockProducts.reduce(function(a, b) { return a + b.stock; }, 0);
-  var totalKategori = stockProducts.length;
-  var totalVarian = stockProducts.reduce(function(a, b) { return a + b.varian.length; }, 0);
-  var obs = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) {
-        animateCounter(document.getElementById('totalStockNum'), totalStock);
-        animateCounter(document.getElementById('totalKategori'), totalKategori);
-        animateCounter(document.getElementById('totalVarian'), totalVarian);
-        obs.disconnect();
-      }
-    });
-  }, { threshold: 0.2 });
-  obs.observe(document.querySelector('.stock-summary'));
-}
-
-function updateSyncTime() {
-  var now = new Date();
-  var opts = { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' };
-  document.getElementById('syncTime').textContent = 'Sync terakhir: ' + now.toLocaleString('id-ID', opts);
-}
+// ═══════════════════ PRODUCT CATEGORY (grid) ═══════════════════
+// Carousel retired — this section now renders as a grid of cards
+// identical to the Recommended cards (see renderCategoryProducts below).
 
 // Smooth nav links
 document.querySelectorAll('.nav-link[href^="#"]').forEach(function(link) {
@@ -2100,6 +3493,185 @@ heroEl.addEventListener('touchend', function(e) {
 
 renderHeroDots();
 startHeroAuto();
+
+// ═══════════════════ RECOMMENDED PRODUCTS ═══════════════════
+// Edit array ini untuk menambah/mengubah produk rekomendasi.
+var WA_PHONE = '6281111116110';
+var recommendedProducts = [
+  {
+    name: 'Cotton Combed 30s 42"',
+    jenis: 'Cotton Combed',
+    image: 'Image/cotton-combed-30s-42.png',
+    priceFrom: 'Rp 111.500',
+    warna: 75,
+    detailUrl: 'https://fabriku.com/produk/cotton-combed-30s'
+  },
+  {
+    name: 'Cotton Combed 24s 42"',
+    jenis: 'Cotton Combed',
+    image: 'Image/cotton-combed-24s-42.png',
+    priceFrom: 'Rp 110.000',
+    warna: 77,
+    detailUrl: 'https://fabriku.com/produk/cotton-combed-24s'
+  },
+  {
+    name: 'CVC 24s Lacoste 36"',
+    jenis: 'CVC Lacoste',
+    image: 'Image/cvc-24s-lacoste-36.png',
+    priceFrom: 'Rp 100.000',
+    warna: 67,
+    detailUrl: 'https://fabriku.com/produk/cvc-24s-lacoste'
+  },
+  {
+    name: 'CVC 20s Lacoste 36"',
+    jenis: 'CVC Lacoste',
+    image: 'Image/cvc-20s-lacoste-36.png',
+    priceFrom: 'Rp 96.000',
+    warna: 31,
+    detailUrl: 'https://fabriku.com/produk/cvc-20s-lacoste'
+  },
+  {
+    name: 'Versa Heavy Weight Rocky Hard 36"',
+    jenis: 'Cotton Special',
+    image: 'Image/versa-heavy-weight-rocky-hard-36-uSHb.png',
+    priceFrom: 'Rp 122.500',
+    warna: 1,
+    detailUrl: 'https://fabriku.com/produk/versa-heavy-rocky-hard'
+  },
+  {
+    name: 'Cotton Combed 20s 42"',
+    jenis: 'Cotton Combed',
+    image: 'Image/cotton__combed_20.png',
+    priceFrom: 'Rp 108.000',
+    warna: 65,
+    detailUrl: 'https://fabriku.com/produk/cotton-combed-20s'
+  }
+];
+
+function buildWaLink(productName) {
+  var text = 'Halo Fabriku, saya tertarik dengan ' + productName + '. Boleh info lebih lanjut & minta penawaran harga?';
+  return 'https://api.whatsapp.com/send/?phone=' + WA_PHONE + '&text=' + encodeURIComponent(text);
+}
+
+function renderRecommendedProducts() {
+  var grid = document.getElementById('recommendedGrid');
+  if (!grid) return;
+  grid.innerHTML = recommendedProducts.map(function(p) {
+    var waLink = buildWaLink(p.name);
+    var safeAlt = p.name.replace(/"/g, '&quot;');
+    return '' +
+      '<div class="product-card product-card-rec">' +
+        '<div class="product-card-img">' +
+          '<img src="' + p.image + '" alt="' + safeAlt + '" loading="lazy">' +
+          '<span class="product-badge-rec">Rekomendasi</span>' +
+          '<div class="product-price-tag">' +
+            '<div class="product-price-label">Mulai</div>' +
+            '<div class="product-price-value">' + p.priceFrom + '</div>' +
+          '</div>' +
+          '<div class="product-color-badge">' + p.warna + '<span>WARNA</span></div>' +
+        '</div>' +
+        '<div class="product-card-body">' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="product-card-meta">' +
+            '<span class="product-jenis">' + p.jenis + '</span>' +
+          '</div>' +
+          '<div class="product-card-cta">' +
+            '<a class="btn-order" href="' + waLink + '" target="_blank" rel="noopener" aria-label="Pesan ' + safeAlt + ' via WhatsApp">' +
+              'Pesan Sekarang' +
+            '</a>' +
+            '<a class="btn-detail" href="' + p.detailUrl + '" target="_blank" rel="noopener">' +
+              'Lihat Detail' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }).join('');
+}
+renderRecommendedProducts();
+
+// ═══════════════════ PRODUCT CATEGORY ═══════════════════
+// Edit array ini untuk menambah/mengubah kartu kategori produk.
+// Kartu memakai layout yang sama persis dengan kartu Rekomendasi.
+var categoryProducts = [
+  {
+    name: 'CVC Premium',
+    jenis: 'CVC',
+    image: 'Image/cover homepage utama-01.png',
+    priceFrom: 'Rp 96.000',
+    warna: 42,
+    detailUrl: 'https://fabriku.com/catalog'
+  },
+  {
+    name: 'Cotton Combed',
+    jenis: 'Cotton',
+    image: 'Image/cover homepage utama-03.png',
+    priceFrom: 'Rp 108.000',
+    warna: 77,
+    detailUrl: 'https://fabriku.com/catalog'
+  },
+  {
+    name: 'Cotton Special',
+    jenis: 'Cotton Special',
+    image: 'Image/cover homepage utama-04.png',
+    priceFrom: 'Rp 103.000',
+    warna: 36,
+    detailUrl: 'https://fabriku.com/catalog'
+  },
+  {
+    name: 'Cotton Fleece',
+    jenis: 'Fleece',
+    image: 'Image/cover homepage utama-06.png',
+    priceFrom: 'Rp 112.000',
+    warna: 28,
+    detailUrl: 'https://fabriku.com/catalog'
+  },
+  {
+    name: 'Knitease Danball',
+    jenis: 'M-TIIS Flexxair',
+    image: 'Image/cover homepage utama-02.png',
+    priceFrom: 'Rp 98.000',
+    warna: 18,
+    detailUrl: 'https://fabriku.com/catalog'
+  }
+];
+
+function renderCategoryProducts() {
+  var grid = document.getElementById('categoryGrid');
+  if (!grid) return;
+  grid.innerHTML = categoryProducts.map(function(p) {
+    var waLink = buildWaLink(p.name);
+    var safeAlt = p.name.replace(/"/g, '&quot;');
+    return '' +
+      '<div class="product-card product-card-rec">' +
+        '<div class="product-card-img">' +
+          '<img src="' + p.image + '" alt="' + safeAlt + '" loading="lazy">' +
+          '<span class="product-badge-rec">Baru</span>' +
+          '<div class="product-price-tag">' +
+            '<div class="product-price-label">Mulai</div>' +
+            '<div class="product-price-value">' + p.priceFrom + '</div>' +
+          '</div>' +
+          '<div class="product-color-badge">' + p.warna + '<span>WARNA</span></div>' +
+        '</div>' +
+        '<div class="product-card-body">' +
+          '<h3>' + p.name + '</h3>' +
+          '<div class="product-card-meta">' +
+            '<span class="product-jenis">' + p.jenis + '</span>' +
+          '</div>' +
+          '<div class="product-card-cta">' +
+            '<a class="btn-order" href="' + waLink + '" target="_blank" rel="noopener" aria-label="Pesan ' + safeAlt + ' via WhatsApp">' +
+              'Pesan Sekarang' +
+            '</a>' +
+            '<a class="btn-detail" href="' + p.detailUrl + '" target="_blank" rel="noopener">' +
+              'Lihat Detail' +
+              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  }).join('');
+}
+renderCategoryProducts();
 
 // ═══════════════════ TESTIMONIALS ═══════════════════
 // Data-driven testimonial list.
@@ -2237,9 +3809,6 @@ function renderArtikelCards() {
 }
 
 // Init
-renderStockCards();
-initCounters();
-updateSyncTime();
 renderArtikelCards();
 </script>
 </body>
